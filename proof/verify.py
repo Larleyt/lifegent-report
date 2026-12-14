@@ -3,10 +3,10 @@
 
 Uses only the Python 3.10+ standard library by default and never relies on
 bare ``assert`` statements (safe under ``python3 -O``). If ``numpy`` is
-installed, the T-57 cluster bootstrap uses ``numpy.random.default_rng(57)`` to
-reproduce the archived 95% confidence intervals to 1e-9; otherwise it falls
-back to ``random.Random(57)`` and checks sign agreement and Monte Carlo
-proximity.
+installed, the hidden-layer outcome probe bootstrap uses
+``numpy.random.default_rng(57)`` to reproduce the archived 95% confidence
+intervals to 1e-9; otherwise it falls back to ``random.Random(57)`` and checks
+sign agreement and Monte Carlo proximity.
 
 Usage:
     python3 proof/verify.py
@@ -137,32 +137,32 @@ def verify_checksums(proof_dir: Path, overrides: dict[str, str] | None = None) -
     return len(lines)
 
 
-def verify_t139(
+def verify_ruleworld_confirm(
     proof_dir: Path,
     eval_rows: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    tdir = proof_dir / "t139_ruleworld_confirm"
+    tdir = proof_dir / "ruleworld_confirm"
     report = json.loads((tdir / "report.json").read_text(encoding="utf-8"))
     banks = json.loads((tdir / "banks.json").read_text(encoding="utf-8"))
 
-    require(report["complete"] is True, "T-139 report is not complete")
-    require(report["technical_errors"] == [], f"T-139 has technical_errors: {report['technical_errors']}")
+    require(report["complete"] is True, "RuleWorld report is not complete")
+    require(report["technical_errors"] == [], f"RuleWorld has technical_errors: {report['technical_errors']}")
     require(
         sha256_file(tdir / "dev_bank.json") == banks["sha256"]["learned_rules"],
-        "T-139 dev_bank.json hash mismatch",
+        "RuleWorld dev_bank.json hash mismatch",
     )
-    require(banks["rendered"]["no_rules"] == "", "T-139 no_rules bank must be empty")
+    require(banks["rendered"]["no_rules"] == "", "RuleWorld no_rules bank must be empty")
     require(
         report["bank_audit"]["dev"]["valid"] is True
         and report["bank_audit"]["dev"]["errors"] == []
         and report["bank_audit"]["dev"]["rendered"] == banks["rendered"]["learned_rules"],
-        "T-139 dev bank_audit mismatch",
+        "RuleWorld dev bank_audit mismatch",
     )
     require(
         report["bank_audit"]["foreign"]["valid"] is True
         and report["bank_audit"]["foreign"]["errors"] == []
         and report["bank_audit"]["foreign"]["rendered"] == banks["rendered"]["foreign_rules"],
-        "T-139 foreign bank_audit mismatch",
+        "RuleWorld foreign bank_audit mismatch",
     )
 
     if eval_rows is None:
@@ -195,30 +195,30 @@ def verify_t139(
             cr = by_arm_task[ctrl][tid]
             require(
                 cr["kind"] == lr["kind"] and cr["focus_rule"] == lr["focus_rule"],
-                f"T-139 metadata mismatch on {tid} between learned_rules and {ctrl}",
+                f"RuleWorld metadata mismatch on {tid} between learned_rules and {ctrl}",
             )
 
     # Verify per-arm totals, kind breakdowns, and template breakdowns against report.json
     for arm, rows_map in by_arm_task.items():
         rows = list(rows_map.values())
         wins_all = sum(1 for r in rows if r["success"])
-        require(wins_all == report["metrics"][arm]["all"]["wins"], f"T-139 {arm} total wins mismatch")
+        require(wins_all == report["metrics"][arm]["all"]["wins"], f"RuleWorld {arm} total wins mismatch")
         for kind, expected_n in (("triggered", 48), ("near_miss", 24), ("routine", 24)):
             sub = [r for r in rows if r["kind"] == kind]
-            require(len(sub) == expected_n, f"T-139 {arm} {kind} count mismatch")
+            require(len(sub) == expected_n, f"RuleWorld {arm} {kind} count mismatch")
             wins_k = sum(1 for r in sub if r["success"])
             require(
                 wins_k == report["metrics"][arm][kind]["wins"],
-                f"T-139 {arm} {kind} wins mismatch",
+                f"RuleWorld {arm} {kind} wins mismatch",
             )
         for rule_idx in range(1, 7):
             for kind, expected_n in (("triggered", 8), ("near_miss", 4)):
                 sub = [r for r in rows if r["kind"] == kind and r["focus_rule"] == rule_idx]
-                require(len(sub) == expected_n, f"T-139 {arm} R{rule_idx} {kind} count mismatch")
+                require(len(sub) == expected_n, f"RuleWorld {arm} template {rule_idx} {kind} count mismatch")
                 wins_r = sum(1 for r in sub if r["success"])
                 require(
                     wins_r == report["metrics"][arm]["templates"][str(rule_idx)][kind]["wins"],
-                    f"T-139 {arm} R{rule_idx} {kind} wins mismatch",
+                    f"RuleWorld {arm} template {rule_idx} {kind} wins mismatch",
                 )
 
     # Verify paired comparisons and exact binomial + Holm p-values
@@ -256,18 +256,18 @@ def verify_t139(
         for field in ("n10", "n01", "n11", "n00", "net_wins"):
             require(
                 paired_stats[comp_key][field] == saved[field],
-                f"T-139 paired {comp_key}.{field} mismatch: "
+                f"RuleWorld paired {comp_key}.{field} mismatch: "
                 f"got {paired_stats[comp_key][field]}, saved {saved[field]}",
             )
         require(
             round(paired_stats[comp_key]["p_exact"], 6) == saved["p_exact"],
-            f"T-139 paired {comp_key}.p_exact mismatch",
+            f"RuleWorld paired {comp_key}.p_exact mismatch",
         )
         require(
             round(paired_stats[comp_key]["p_holm"], 6) == saved["p_holm"],
-            f"T-139 paired {comp_key}.p_holm mismatch",
+            f"RuleWorld paired {comp_key}.p_holm mismatch",
         )
-        require(p_h < 0.05, f"T-139 paired {comp_key}.p_holm not < 0.05: {p_h}")
+        require(p_h < 0.05, f"RuleWorld paired {comp_key}.p_holm not < 0.05: {p_h}")
 
     nm_drop = (
         report["metrics"]["no_rules"]["near_miss"]["wins"]
@@ -275,9 +275,9 @@ def verify_t139(
     )
     require(
         nm_drop == 0 and nm_drop == report["near_miss_drop_vs_no_rules"],
-        f"T-139 near_miss drop mismatch: {nm_drop}",
+        f"RuleWorld near_miss drop mismatch: {nm_drop}",
     )
-    require(report["verdict"] == "confirmed", f"T-139 unexpected verdict: {report['verdict']}")
+    require(report["verdict"] == "confirmed", f"RuleWorld unexpected verdict: {report['verdict']}")
     return {
         "task_ids": set(task_ids),
         "learned_wins": report["metrics"]["learned_rules"]["all"]["wins"],
@@ -289,34 +289,34 @@ def verify_t139(
     }
 
 
-def verify_t57(
+def verify_activation_probe(
     proof_dir: Path,
     rows: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    tdir = proof_dir / "t57_activation_probe"
+    tdir = proof_dir / "activation_probe"
     report = json.loads((tdir / "report.json").read_text(encoding="utf-8"))
     secondary = json.loads((tdir / "secondary.json").read_text(encoding="utf-8"))
     pred_path = tdir / "predictions.csv"
 
-    require(secondary == report["secondary"], "T-57 secondary.json does not match report['secondary']")
+    require(secondary == report["secondary"], "Activation probe secondary.json does not match report['secondary']")
 
     raw_csv = pred_path.read_bytes()
     crlf_csv = raw_csv.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     csv_hashes = {sha256_bytes(raw_csv), sha256_bytes(crlf_csv)}
-    require(report["predictions_sha256"] in csv_hashes, "T-57 predictions.csv SHA mismatch")
+    require(report["predictions_sha256"] in csv_hashes, "Activation probe predictions.csv SHA mismatch")
 
     if rows is None:
         with pred_path.open("r", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
 
-    require(len(rows) == 236, f"expected 236 T-57 rows, got {len(rows)}")
+    require(len(rows) == 236, f"expected 236 activation probe rows, got {len(rows)}")
     for idx, r in enumerate(rows):
-        require(r["split"] in {"dev", "eval"}, f"T-57 invalid split at row {idx}: {r['split']}")
+        require(r["split"] in {"dev", "eval"}, f"Activation probe invalid split at row {idx}: {r['split']}")
         oc = int(r["outcome"])
-        require(oc in (0, 1), f"T-57 invalid outcome at row {idx}: {oc}")
+        require(oc in (0, 1), f"Activation probe invalid outcome at row {idx}: {oc}")
         for col in ("pred_stock", "pred_text", "pred_probe", "appraiser_v"):
             val = float(r[col])
-            require(math.isfinite(val), f"T-57 non-finite {col} at row {idx}: {val}")
+            require(math.isfinite(val), f"Activation probe non-finite {col} at row {idx}: {val}")
 
     dev_rows = [r for r in rows if r["split"] == "dev"]
     eval_rows = [r for r in rows if r["split"] == "eval"]
@@ -328,12 +328,12 @@ def verify_t57(
     dev_inputs = {r["input_sha256"] for r in dev_rows}
     eval_inputs = {r["input_sha256"] for r in eval_rows}
 
-    require(dev_groups.isdisjoint(eval_groups), "T-57 split leakage: dev and eval world_group_id overlap")
-    require(dev_world_ids.isdisjoint(eval_world_ids), "T-57 split leakage: dev and eval world_id overlap")
-    require(dev_inputs.isdisjoint(eval_inputs), "T-57 split leakage: dev and eval input_sha256 overlap")
-    require(len(dev_groups) == 110, f"T-57 expected 110 dev worlds, got {len(dev_groups)}")
-    require(len(eval_groups) == report["n_eval_worlds"] == 110, "T-57 eval world count mismatch")
-    require(len(eval_rows) == report["n_eval_attempts_valid"] == 117, "T-57 eval attempt count mismatch")
+    require(dev_groups.isdisjoint(eval_groups), "Activation probe split leakage: dev and eval world_group_id overlap")
+    require(dev_world_ids.isdisjoint(eval_world_ids), "Activation probe split leakage: dev and eval world_id overlap")
+    require(dev_inputs.isdisjoint(eval_inputs), "Activation probe split leakage: dev and eval input_sha256 overlap")
+    require(len(dev_groups) == 110, f"Activation probe expected 110 dev worlds, got {len(dev_groups)}")
+    require(len(eval_groups) == report["n_eval_worlds"] == 110, "Activation probe eval world count mismatch")
+    require(len(eval_rows) == report["n_eval_attempts_valid"] == 117, "Activation probe eval attempt count mismatch")
 
     y = [int(r["outcome"]) for r in eval_rows]
     p_stock = [float(r["pred_stock"]) for r in eval_rows]
@@ -343,8 +343,8 @@ def verify_t57(
 
     win_rate = sum(y) / len(y)
     yes_rate = sum(1 for v in p_stock if v == 1.0) / len(p_stock)
-    require(math.isclose(win_rate, report["win_rate"], abs_tol=1e-12), "T-57 win_rate mismatch")
-    require(math.isclose(yes_rate, report["yes_rate"], abs_tol=1e-12), "T-57 yes_rate mismatch")
+    require(math.isclose(win_rate, report["win_rate"], abs_tol=1e-12), "Activation probe win_rate mismatch")
+    require(math.isclose(yes_rate, report["yes_rate"], abs_tol=1e-12), "Activation probe yes_rate mismatch")
 
     auc_stock = roc_auc(y, p_stock)
     auc_text = roc_auc(y, p_text)
@@ -355,24 +355,24 @@ def verify_t57(
     rho_val = spearman_rho(p_probe, app_v)
 
     m = report["metrics"]
-    require(math.isclose(auc_stock, m["auc_stock"], abs_tol=1e-12), "T-57 auc_stock mismatch")
-    require(math.isclose(auc_text, m["auc_text"], abs_tol=1e-12), "T-57 auc_text mismatch")
+    require(math.isclose(auc_stock, m["auc_stock"], abs_tol=1e-12), "Activation probe auc_stock mismatch")
+    require(math.isclose(auc_text, m["auc_text"], abs_tol=1e-12), "Activation probe auc_text mismatch")
     require(
         math.isclose(auc_probe, m["auc_probe"], abs_tol=1e-12),
-        f"T-57 auc_probe mismatch: got {auc_probe:.6f}, expected {m['auc_probe']:.6f}",
+        f"Activation probe auc_probe mismatch: got {auc_probe:.6f}, expected {m['auc_probe']:.6f}",
     )
-    require(math.isclose(diff_stock, m["diff_probe_minus_stock"], abs_tol=1e-12), "T-57 diff_stock mismatch")
-    require(math.isclose(diff_text, m["diff_probe_minus_text"], abs_tol=1e-12), "T-57 diff_text mismatch")
+    require(math.isclose(diff_stock, m["diff_probe_minus_stock"], abs_tol=1e-12), "Activation probe diff_stock mismatch")
+    require(math.isclose(diff_text, m["diff_probe_minus_text"], abs_tol=1e-12), "Activation probe diff_text mismatch")
     require(
         math.isclose(r_val, report["secondary_appraiser_v"]["pearson_r"], abs_tol=1e-12),
-        "T-57 pearson_r mismatch",
+        "Activation probe pearson_r mismatch",
     )
     require(
         math.isclose(rho_val, report["secondary_appraiser_v"]["spearman_rho"], abs_tol=1e-12),
-        "T-57 spearman_rho mismatch",
+        "Activation probe spearman_rho mismatch",
     )
 
-    # Cluster bootstrap (10,000 samples, seed=57) matching scripts/t57_valence_probe.py
+    # Cluster bootstrap (10,000 samples, seed=57) over unique eval worlds
     by_world: dict[str, list[int]] = {}
     for idx, r in enumerate(eval_rows):
         by_world.setdefault(r["world_group_id"], []).append(idx)
@@ -419,15 +419,15 @@ def verify_t57(
         boot_mode = "stdlib-fallback"
 
     valid_fraction = len(diffs_stock) / n_boot
-    require(valid_fraction >= 0.95, f"T-57 bootstrap valid_fraction < 0.95: {valid_fraction}")
+    require(valid_fraction >= 0.95, f"Activation probe bootstrap valid_fraction < 0.95: {valid_fraction}")
     for got, exp in zip(ci_stock, m["ci95_probe_minus_stock"]):
-        require(abs(got - exp) <= tol, f"T-57 ci_stock mismatch: {got} vs {exp}")
+        require(abs(got - exp) <= tol, f"Activation probe ci_stock mismatch: {got} vs {exp}")
     for got, exp in zip(ci_text, m["ci95_probe_minus_text"]):
-        require(abs(got - exp) <= tol, f"T-57 ci_text mismatch: {got} vs {exp}")
-    require(ci_stock[0] < 0.0 and ci_text[0] < 0.0, "T-57 expected negative lower CI bounds")
+        require(abs(got - exp) <= tol, f"Activation probe ci_text mismatch: {got} vs {exp}")
+    require(ci_stock[0] < 0.0 and ci_text[0] < 0.0, "Activation probe expected negative lower CI bounds")
     require(
         report["status"] == "no_advance" and report["advance_to_agent_test"] is False,
-        "T-57 unexpected status/advance flag",
+        "Activation probe unexpected status/advance flag",
     )
 
     return {
@@ -436,46 +436,46 @@ def verify_t57(
         "auc_text": auc_text,
         "ci_stock": ci_stock,
         "ci_text": ci_text,
-        "cos_t5_l18": report["secondary"]["t5_cosine_layer_18"]["cosine_dir_v"],
+        "cos_steering_l18": report["secondary"]["t5_cosine_layer_18"]["cosine_dir_v"],
         "boot_mode": boot_mode,
     }
 
 
-def verify_t142(proof_dir: Path, t139_task_ids: set[str]) -> dict[str, Any]:
-    tdir = proof_dir / "t142_memory_trust"
+def verify_memory_drift(proof_dir: Path, ruleworld_task_ids: set[str]) -> dict[str, Any]:
+    tdir = proof_dir / "memory_drift"
     report = json.loads((tdir / "report.json").read_text(encoding="utf-8"))
     cpu = report["cpu"]
     ev = cpu["eval"]
 
     decisions = json.loads((tdir / "decisions.json").read_text(encoding="utf-8"))
     frozen = json.loads((tdir / "frozen.json").read_text(encoding="utf-8"))
-    require(decisions["full_stream_sha256"] == cpu["decisions_sha256"], "T-142 decisions_sha256 mismatch")
-    require(frozen == cpu["frozen"], "T-142 frozen.json mismatch")
-    require(decisions["policy"] == ev["va_global"]["policy"], "T-142 decisions policy mismatch")
+    require(decisions["full_stream_sha256"] == cpu["decisions_sha256"], "Memory drift decisions_sha256 mismatch")
+    require(frozen == cpu["frozen"], "Memory drift frozen.json mismatch")
+    require(decisions["policy"] == ev["va_global"]["policy"], "Memory drift decisions policy mismatch")
 
     perms = decisions["perm_task_ids"]
-    require(len(perms) == 16, f"T-142 expected 16 permutations, got {len(perms)}")
+    require(len(perms) == 16, f"Memory drift expected 16 permutations, got {len(perms)}")
     for i, perm in enumerate(perms):
         perm_set = set(perm)
-        require(len(perm) == 48 and len(perm_set) == 48, f"T-142 perm {i} must have 48 unique tasks")
-        require(perm_set.issubset(t139_task_ids), f"T-142 perm {i} contains task outside T-139 eval set")
+        require(len(perm) == 48 and len(perm_set) == 48, f"Memory drift perm {i} must have 48 unique tasks")
+        require(perm_set.issubset(ruleworld_task_ids), f"Memory drift perm {i} contains task outside RuleWorld eval set")
 
-    require(cpu["cpu_pass"] is False, "T-142 expected cpu_pass=False")
-    require(report["pilot"]["status"] == "not_run", "T-142 expected pilot not_run")
-    require(report["confirm"]["status"] == "not_run", "T-142 expected confirm not_run")
+    require(cpu["cpu_pass"] is False, "Memory drift expected cpu_pass=False")
+    require(report["pilot"]["status"] == "not_run", "Memory drift expected pilot not_run")
+    require(report["confirm"]["status"] == "not_run", "Memory drift expected confirm not_run")
 
     va_wc = ev["va_global"]["W_C"]
     ctrl_by_id = {c["policy"]["policy_id"]: c for c in ev["controls"]}
     win_d = ctrl_by_id["window:global(k=2,h=-0.4)"]
-    require(ev["D"]["policy_id"] == "window:global(k=2,h=-0.4)", "T-142 unexpected D policy")
-    require(math.isclose(va_wc, 0.6875, abs_tol=1e-12), "T-142 va_global W_C mismatch")
-    require(math.isclose(win_d["W_C"], 0.6953125, abs_tol=1e-12), "T-142 window D W_C mismatch")
-    require(math.isclose(ev["metrics"]["G"], va_wc - win_d["W_C"], abs_tol=1e-12), "T-142 G mismatch")
-    require(ev["metrics"]["G"] < 0.05, "T-142 expected G < 0.05")
-    require(math.isclose(ev["metrics"]["N_loss"], 25 / 384, abs_tol=1e-12), "T-142 N_loss mismatch")
-    require(ev["metrics"]["N_loss"] > 0.05, "T-142 expected N_loss > 0.05")
-    require(cpu["conditions"]["G_ge_005"] is False, "T-142 expected G_ge_005=False")
-    require(cpu["conditions"]["N_loss_le_005"] is False, "T-142 expected N_loss_le_005=False")
+    require(ev["D"]["policy_id"] == "window:global(k=2,h=-0.4)", "Memory drift unexpected D policy")
+    require(math.isclose(va_wc, 0.6875, abs_tol=1e-12), "Memory drift va_global W_C mismatch")
+    require(math.isclose(win_d["W_C"], 0.6953125, abs_tol=1e-12), "Memory drift window D W_C mismatch")
+    require(math.isclose(ev["metrics"]["G"], va_wc - win_d["W_C"], abs_tol=1e-12), "Memory drift G mismatch")
+    require(ev["metrics"]["G"] < 0.05, "Memory drift expected G < 0.05")
+    require(math.isclose(ev["metrics"]["N_loss"], 25 / 384, abs_tol=1e-12), "Memory drift N_loss mismatch")
+    require(ev["metrics"]["N_loss"] > 0.05, "Memory drift expected N_loss > 0.05")
+    require(cpu["conditions"]["G_ge_005"] is False, "Memory drift expected G_ge_005=False")
+    require(cpu["conditions"]["N_loss_le_005"] is False, "Memory drift expected N_loss_le_005=False")
 
     return {
         "va_wc": va_wc,
@@ -486,38 +486,38 @@ def verify_t142(proof_dir: Path, t139_task_ids: set[str]) -> dict[str, Any]:
     }
 
 
-def verify_t116(proof_dir: Path) -> dict[str, Any]:
-    tdir = proof_dir / "t116_textworld_recall"
+def verify_textworld_recall(proof_dir: Path) -> dict[str, Any]:
+    tdir = proof_dir / "textworld_recall"
     report_path = tdir / "main-report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     diag = json.loads((tdir / "main-diagnostics.json").read_text(encoding="utf-8"))
 
     require(
         diag["run_report_sha256"] == sha256_file(report_path),
-        "T-116 main-diagnostics run_report_sha256 does not match main-report.json",
+        "TextWorld recall main-diagnostics run_report_sha256 does not match main-report.json",
     )
-    require(report["verdict"] == "pass" and report["complete"] is True, "T-116 verdict/complete mismatch")
-    require(report["rows"] == 300 and report["technical_stops"] == 0, "T-116 rows/stops mismatch")
+    require(report["verdict"] == "pass" and report["complete"] is True, "TextWorld recall verdict/complete mismatch")
+    require(report["rows"] == 300 and report["technical_stops"] == 0, "TextWorld recall rows/stops mismatch")
     arms = report["arms"]
-    require(arms["relevant"]["wins"] == 72 and arms["relevant"]["episodes"] == 100, "T-116 relevant mismatch")
-    require(arms["none"]["wins"] == 47 and arms["none"]["episodes"] == 100, "T-116 none mismatch")
-    require(arms["foreign_card"]["wins"] == 52 and arms["foreign_card"]["episodes"] == 100, "T-116 foreign mismatch")
-    require(report["relevant_minus_none"]["ci95_lower_pp"] == 16.0, "T-116 LCB vs none mismatch")
-    require(report["relevant_minus_foreign_card"]["ci95_lower_pp"] == 12.0, "T-116 LCB vs foreign mismatch")
-    require(arms["relevant"]["think_tokens"] == 612721, "T-116 relevant think_tokens mismatch")
-    require(arms["none"]["think_tokens"] == 1009804, "T-116 none think_tokens mismatch")
+    require(arms["relevant"]["wins"] == 72 and arms["relevant"]["episodes"] == 100, "TextWorld recall relevant mismatch")
+    require(arms["none"]["wins"] == 47 and arms["none"]["episodes"] == 100, "TextWorld recall none mismatch")
+    require(arms["foreign_card"]["wins"] == 52 and arms["foreign_card"]["episodes"] == 100, "TextWorld recall foreign mismatch")
+    require(report["relevant_minus_none"]["ci95_lower_pp"] == 16.0, "TextWorld recall LCB vs none mismatch")
+    require(report["relevant_minus_foreign_card"]["ci95_lower_pp"] == 12.0, "TextWorld recall LCB vs foreign mismatch")
+    require(arms["relevant"]["think_tokens"] == 612721, "TextWorld recall relevant think_tokens mismatch")
+    require(arms["none"]["think_tokens"] == 1009804, "TextWorld recall none think_tokens mismatch")
 
     # Cross-check main-diagnostics.json breakdowns sum exactly to main-report.json
     buckets = diag["descriptive_posthoc_by_fixed_retrieval"]
     total_worlds = sum(b["worlds"] for b in buckets.values())
-    require(total_worlds == report["recall"]["worlds"] == 50, "T-116 diagnostics world sum mismatch")
+    require(total_worlds == report["recall"]["worlds"] == 50, "TextWorld recall diagnostics world sum mismatch")
     for arm in ("relevant", "none", "foreign_card"):
         ep_sum = sum(b["arms"][arm]["episodes"] for b in buckets.values())
         win_sum = sum(b["arms"][arm]["wins"] for b in buckets.values())
         tok_sum = sum(b["arms"][arm]["think_tokens"] for b in buckets.values())
-        require(ep_sum == arms[arm]["episodes"], f"T-116 diagnostics {arm} episode sum mismatch")
-        require(win_sum == arms[arm]["wins"], f"T-116 diagnostics {arm} win sum mismatch")
-        require(tok_sum == arms[arm]["think_tokens"], f"T-116 diagnostics {arm} token sum mismatch")
+        require(ep_sum == arms[arm]["episodes"], f"TextWorld recall diagnostics {arm} episode sum mismatch")
+        require(win_sum == arms[arm]["wins"], f"TextWorld recall diagnostics {arm} win sum mismatch")
+        require(tok_sum == arms[arm]["think_tokens"], f"TextWorld recall diagnostics {arm} token sum mismatch")
 
     return {
         "relevant": arms["relevant"]["wins"],
@@ -529,22 +529,22 @@ def verify_t116(proof_dir: Path) -> dict[str, Any]:
     }
 
 
-def verify_t130_t132(proof_dir: Path) -> dict[str, Any]:
-    tdir = proof_dir / "t130_t132_cooking"
-    r130 = json.loads((tdir / "t130_report.json").read_text(encoding="utf-8"))
-    r132 = json.loads((tdir / "t132_report.json").read_text(encoding="utf-8"))
+def verify_cooking_checklist(proof_dir: Path) -> dict[str, Any]:
+    tdir = proof_dir / "cooking_checklist"
+    r_err = json.loads((tdir / "error_cards_report.json").read_text(encoding="utf-8"))
+    r_sep = json.loads((tdir / "checklist_separation_report.json").read_text(encoding="utf-8"))
 
-    # Recompute T-130 totals and own_sr_vs_empty_sr paired stats from per_world_losses
-    pw130 = r130["per_world_losses"]
-    require(len(pw130) == 20, f"T-130 expected 20 per_world_losses, got {len(pw130)}")
+    # Recompute error-card confirmation totals and paired sign test from per_world_losses
+    pw_err = r_err["per_world_losses"]
+    require(len(pw_err) == 20, f"Cooking error-cards expected 20 per_world_losses, got {len(pw_err)}")
     for arm in ("own_sr", "empty_sr", "foreign_sr"):
-        done = [w["arms"][arm] for w in pw130 if arm in w["arms"]]
+        done = [w["arms"][arm] for w in pw_err if arm in w["arms"]]
         wins = sum(int(entry["won"]) for entry in done)
-        require(len(done) == r130["totals"][arm]["n_done"], f"T-130 {arm} n_done mismatch")
-        require(wins == r130["totals"][arm]["won"], f"T-130 {arm} won mismatch")
+        require(len(done) == r_err["totals"][arm]["n_done"], f"Cooking error-cards {arm} n_done mismatch")
+        require(wins == r_err["totals"][arm]["won"], f"Cooking error-cards {arm} won mismatch")
 
     n10 = n01 = n11 = n00 = 0
-    for w in pw130:
+    for w in pw_err:
         a = bool(w["arms"]["own_sr"]["won"])
         b = bool(w["arms"]["empty_sr"]["won"])
         if a and not b:
@@ -555,51 +555,51 @@ def verify_t130_t132(proof_dir: Path) -> dict[str, Any]:
             n11 += 1
         else:
             n00 += 1
-    p130 = one_sided_sign_test_p(n10, n01)
-    comp130 = r130["comparisons"]["own_sr_vs_empty_sr"]
-    require((n10, n01, n11, n00) == (10, 1, 1, 8), f"T-130 paired counts mismatch: {(n10, n01, n11, n00)}")
+    p_err = one_sided_sign_test_p(n10, n01)
+    comp_err = r_err["comparisons"]["own_sr_vs_empty_sr"]
+    require((n10, n01, n11, n00) == (10, 1, 1, 8), f"Cooking error-cards paired counts mismatch: {(n10, n01, n11, n00)}")
     require(
-        (comp130["n10"], comp130["n01"], comp130["n11"], comp130["n00"]) == (n10, n01, n11, n00),
-        "T-130 saved paired counts mismatch",
+        (comp_err["n10"], comp_err["n01"], comp_err["n11"], comp_err["n00"]) == (n10, n01, n11, n00),
+        "Cooking error-cards saved paired counts mismatch",
     )
-    require(math.isclose(round(p130, 8), comp130["p_exact"], abs_tol=1e-8), "T-130 p_exact mismatch")
-    require(r130["confirm_pass"] is False and r130["futility_stopped"] is True, "T-130 status mismatch")
+    require(math.isclose(round(p_err, 8), comp_err["p_exact"], abs_tol=1e-8), "Cooking error-cards p_exact mismatch")
+    require(r_err["confirm_pass"] is False and r_err["futility_stopped"] is True, "Cooking error-cards status mismatch")
 
-    # Recompute T-132 totals and 12-world paired outcomes from per_world_losses
-    pw132 = r132["per_world_losses"]
-    require(len(pw132) == 20, f"T-132 expected 20 per_world_losses, got {len(pw132)}")
+    # Recompute checklist-separation totals and 12-world paired outcomes from per_world_losses
+    pw_sep = r_sep["per_world_losses"]
+    require(len(pw_sep) == 20, f"Cooking separation expected 20 per_world_losses, got {len(pw_sep)}")
     for arm in ("own_cl_sr", "empty_cl_sr", "foreign_cl_sr"):
-        done = [w["arms"][arm] for w in pw132 if arm in w["arms"]]
+        done = [w["arms"][arm] for w in pw_sep if arm in w["arms"]]
         wins = sum(int(entry["won"]) for entry in done)
-        require(len(done) == r132["totals"][arm]["n_done"], f"T-132 {arm} n_done mismatch")
-        require(wins == r132["totals"][arm]["won"], f"T-132 {arm} won mismatch")
+        require(len(done) == r_sep["totals"][arm]["n_done"], f"Cooking separation {arm} n_done mismatch")
+        require(wins == r_sep["totals"][arm]["won"], f"Cooking separation {arm} won mismatch")
 
-    paired_132 = [w for w in pw132 if "own_cl_sr" in w["arms"] and "empty_cl_sr" in w["arms"]]
-    require(len(paired_132) == 12, f"T-132 expected 12 paired worlds, got {len(paired_132)}")
-    own_paired_wins = sum(int(w["arms"]["own_cl_sr"]["won"]) for w in paired_132)
-    empty_paired_wins = sum(int(w["arms"]["empty_cl_sr"]["won"]) for w in paired_132)
-    require(own_paired_wins == 4 and empty_paired_wins == 5, "T-132 paired 12-world wins mismatch")
-    require(r132["pilot_positive"] is False and r132["futility_stopped"] is True, "T-132 status mismatch")
+    paired_sep = [w for w in pw_sep if "own_cl_sr" in w["arms"] and "empty_cl_sr" in w["arms"]]
+    require(len(paired_sep) == 12, f"Cooking separation expected 12 paired worlds, got {len(paired_sep)}")
+    own_paired_wins = sum(int(w["arms"]["own_cl_sr"]["won"]) for w in paired_sep)
+    empty_paired_wins = sum(int(w["arms"]["empty_cl_sr"]["won"]) for w in paired_sep)
+    require(own_paired_wins == 4 and empty_paired_wins == 5, "Cooking separation paired 12-world wins mismatch")
+    require(r_sep["pilot_positive"] is False and r_sep["futility_stopped"] is True, "Cooking separation status mismatch")
 
     return {
-        "t130_own": r130["totals"]["own_sr"]["won"],
-        "t130_empty": r130["totals"]["empty_sr"]["won"],
-        "t130_foreign": r130["totals"]["foreign_sr"]["won"],
-        "t130_p": p130,
-        "t132_own_all": r132["totals"]["own_cl_sr"]["won"],
-        "t132_own_paired": own_paired_wins,
-        "t132_empty_paired": empty_paired_wins,
+        "err_own": r_err["totals"]["own_sr"]["won"],
+        "err_empty": r_err["totals"]["empty_sr"]["won"],
+        "err_foreign": r_err["totals"]["foreign_sr"]["won"],
+        "err_p": p_err,
+        "sep_own_all": r_sep["totals"]["own_cl_sr"]["won"],
+        "sep_own_paired": own_paired_wins,
+        "sep_empty_paired": empty_paired_wins,
     }
 
 
-def verify_t98(proof_dir: Path) -> dict[str, Any]:
-    tdir = proof_dir / "t98_energy_control"
-    d98 = json.loads((tdir / "analysis.json").read_text(encoding="utf-8"))
-    p_val = d98["E"]["p"]
-    real = d98["descriptive"]["homeostat-on-repeat"]
-    shuf = d98["descriptive"]["homeostat-shuffled"]
-    require(math.isclose(p_val, 0.7453627318634068, abs_tol=1e-12), "T-98 p-value mismatch")
-    require(real["gen_per_turn"] > shuf["gen_per_turn"], "T-98 expected real gen_per_turn > shuffled")
+def verify_energy_control(proof_dir: Path) -> dict[str, Any]:
+    tdir = proof_dir / "energy_control"
+    d_en = json.loads((tdir / "analysis.json").read_text(encoding="utf-8"))
+    p_val = d_en["E"]["p"]
+    real = d_en["descriptive"]["homeostat-on-repeat"]
+    shuf = d_en["descriptive"]["homeostat-shuffled"]
+    require(math.isclose(p_val, 0.7453627318634068, abs_tol=1e-12), "Energy control p-value mismatch")
+    require(real["gen_per_turn"] > shuf["gen_per_turn"], "Energy control expected real gen_per_turn > shuffled")
     return {
         "p": p_val,
         "real_gen_per_turn": real["gen_per_turn"],
@@ -611,50 +611,50 @@ def verify_t98(proof_dir: Path) -> dict[str, Any]:
 
 def run_all(proof_dir: Path) -> None:
     n_files = verify_checksums(proof_dir)
-    r139 = verify_t139(proof_dir)
-    r116 = verify_t116(proof_dir)
-    r57 = verify_t57(proof_dir)
-    r142 = verify_t142(proof_dir, r139["task_ids"])
-    r130 = verify_t130_t132(proof_dir)
-    r98 = verify_t98(proof_dir)
+    r_rw = verify_ruleworld_confirm(proof_dir)
+    r_tw = verify_textworld_recall(proof_dir)
+    r_pr = verify_activation_probe(proof_dir)
+    r_dr = verify_memory_drift(proof_dir, r_rw["task_ids"])
+    r_ck = verify_cooking_checklist(proof_dir)
+    r_en = verify_energy_control(proof_dir)
 
     print(f"[PASS] SHA256SUMS: {n_files}/15 files verified")
     print(
-        f"[PASS] T-139 RuleWorld confirm (288 games recomputed): "
-        f"learned {r139['learned_wins']}/96 vs no_rules {r139['no_rules_wins']}/96 "
-        f"(p_holm={r139['p_holm_no_rules']:.3e}) vs foreign {r139['foreign_wins']}/96 "
-        f"(p_holm={r139['p_holm_foreign']:.3e}); near_miss {r139['near_miss_learned']}/24"
+        f"[PASS] RuleWorld confirmation (288 games recomputed): "
+        f"learned {r_rw['learned_wins']}/96 vs no_rules {r_rw['no_rules_wins']}/96 "
+        f"(p_holm={r_rw['p_holm_no_rules']:.3e}) vs foreign {r_rw['foreign_wins']}/96 "
+        f"(p_holm={r_rw['p_holm_foreign']:.3e}); near_miss {r_rw['near_miss_learned']}/24"
     )
     print(
-        f"[PASS] T-116 TextWorld recall (300 episodes + diagnostics): "
-        f"relevant {r116['relevant']}/100 vs none {r116['none']}/100 vs foreign {r116['foreign']}/100; "
-        f"SPL {r116['spl_relevant']:.3f} vs {r116['spl_none']:.3f}; "
-        f"reasoning tokens -{r116['token_drop_pct']:.1f}%"
+        f"[PASS] TextWorld episodic recall (300 episodes + diagnostics): "
+        f"relevant {r_tw['relevant']}/100 vs none {r_tw['none']}/100 vs foreign {r_tw['foreign']}/100; "
+        f"SPL {r_tw['spl_relevant']:.3f} vs {r_tw['spl_none']:.3f}; "
+        f"reasoning tokens -{r_tw['token_drop_pct']:.1f}%"
     )
     print(
-        f"[PASS] T-57 Activation probe (236 attempts recomputed, {r57['boot_mode']}): "
-        f"probe AUC {r57['auc_probe']:.4f} vs stock {r57['auc_stock']:.4f} "
-        f"(95% CI [{r57['ci_stock'][0]:+.4f}, {r57['ci_stock'][1]:+.4f}]) "
-        f"vs TF-IDF {r57['auc_text']:.4f} "
-        f"(95% CI [{r57['ci_text'][0]:+.4f}, {r57['ci_text'][1]:+.4f}]); "
-        f"cos(T-5 L18)={r57['cos_t5_l18']:+.4f} -> no_advance"
+        f"[PASS] Hidden-layer outcome probe (236 attempts recomputed, {r_pr['boot_mode']}): "
+        f"probe AUC {r_pr['auc_probe']:.4f} vs stock {r_pr['auc_stock']:.4f} "
+        f"(95% CI [{r_pr['ci_stock'][0]:+.4f}, {r_pr['ci_stock'][1]:+.4f}]) "
+        f"vs TF-IDF {r_pr['auc_text']:.4f} "
+        f"(95% CI [{r_pr['ci_text'][0]:+.4f}, {r_pr['ci_text'][1]:+.4f}]); "
+        f"cos(steering L18)={r_pr['cos_steering_l18']:+.4f} -> no_advance"
     )
     print(
-        f"[PASS] T-142 Memory trust CPU-only (0 GPU h, {r142['n_controls']} controls): "
-        f"va:global W_C={r142['va_wc']:.5f} vs window:global(k=2,h=-0.4) W_C={r142['window_wc']:.5f} "
-        f"(G={r142['G']:+.5f} < +0.05, N_loss={r142['N_loss']:.5f} > 0.05) -> cpu_failed"
+        f"[PASS] Rule-drift memory trust (CPU-only, 0 GPU h, {r_dr['n_controls']} controls): "
+        f"va:global W_C={r_dr['va_wc']:.5f} vs window:global(k=2,h=-0.4) W_C={r_dr['window_wc']:.5f} "
+        f"(G={r_dr['G']:+.5f} < +0.05, N_loss={r_dr['N_loss']:.5f} > 0.05) -> cpu_failed"
     )
     print(
-        f"[PASS] T-130/T-132 Cooking separation (recomputed from per_world_losses): "
-        f"own_sr {r130['t130_own']}/20 vs empty_sr {r130['t130_empty']}/20 (p={r130['t130_p']:.6f}) "
-        f"vs foreign_sr {r130['t130_foreign']}/14 (futility_stopped); "
-        f"T-132 paired 12w checklist {r130['t132_empty_paired']}/12 vs episodic {r130['t132_own_paired']}/12 "
-        f"({r130['t132_own_all']}/20 overall) -> pilot_positive=False"
+        f"[PASS] Cooking checklist separation (recomputed from per-world logs): "
+        f"own {r_ck['err_own']}/20 vs empty {r_ck['err_empty']}/20 (p={r_ck['err_p']:.6f}) "
+        f"vs foreign {r_ck['err_foreign']}/14 (futility_stopped); "
+        f"paired 12w checklist {r_ck['sep_empty_paired']}/12 vs episodic {r_ck['sep_own_paired']}/12 "
+        f"({r_ck['sep_own_all']}/20 overall) -> pilot_positive=False"
     )
     print(
-        f"[PASS] T-98 Energy shuffled control: "
-        f"real {r98['real_gen_per_turn']:.1f} vs shuffled {r98['shuffled_gen_per_turn']:.1f} gen/turn "
-        f"(non-crit {r98['real_noncrit']:.1f} vs {r98['shuf_noncrit']:.1f}, p={r98['p']:.4f}) -> no advantage"
+        f"[PASS] Shuffled-energy placebo control: "
+        f"real {r_en['real_gen_per_turn']:.1f} vs shuffled {r_en['shuffled_gen_per_turn']:.1f} gen/turn "
+        f"(non-crit {r_en['real_noncrit']:.1f} vs {r_en['shuf_noncrit']:.1f}, p={r_en['p']:.4f}) -> no advantage"
     )
     print("ALL PROOF CHECKS PASSED.")
 
@@ -677,65 +677,65 @@ def run_self_test(proof_dir: Path) -> None:
     expect_fail(
         "corrupted SHA-256 entry",
         "SHA-256 mismatch",
-        lambda: verify_checksums(proof_dir, overrides={"t139_ruleworld_confirm/report.json": "0" * 64}),
+        lambda: verify_checksums(proof_dir, overrides={"ruleworld_confirm/report.json": "0" * 64}),
     )
 
-    t139_rows = [
+    rw_rows = [
         json.loads(line)
-        for line in (proof_dir / "t139_ruleworld_confirm" / "eval.jsonl")
+        for line in (proof_dir / "ruleworld_confirm" / "eval.jsonl")
         .read_text(encoding="utf-8")
         .splitlines()
         if line.strip()
     ]
 
-    # 2. Flipped single T-139 episode outcome (catches aggregate win count check)
-    flipped = [dict(r) for r in t139_rows]
+    # 2. Flipped single RuleWorld episode outcome (catches aggregate win count check)
+    flipped = [dict(r) for r in rw_rows]
     flipped[0]["success"] = not flipped[0]["success"]
     expect_fail(
-        "flipped single T-139 outcome",
+        "flipped single RuleWorld outcome",
         "total wins mismatch",
-        lambda: verify_t139(proof_dir, eval_rows=flipped),
+        lambda: verify_ruleworld_confirm(proof_dir, eval_rows=flipped),
     )
 
-    # 3. Within-arm T-139 permutation preserving ALL arm/kind/template win totals
-    #    (swap learned_rules success on R4 triggered 15003 [no_rules=False] vs 15021 [no_rules=True])
-    permuted = [dict(r) for r in t139_rows]
+    # 3. Within-arm RuleWorld permutation preserving ALL arm/kind/template win totals
+    #    (swap learned_rules success on template-4 triggered 15003 vs 15021)
+    permuted = [dict(r) for r in rw_rows]
     for r in permuted:
         if r["arm"] == "learned_rules" and r["task_id"] == "rw-13901-15003-triggered":
             r["success"] = False
         elif r["arm"] == "learned_rules" and r["task_id"] == "rw-13901-15021-triggered":
             r["success"] = True
     expect_fail(
-        "within-arm T-139 permutation (preserves totals, alters paired n10/n01)",
+        "within-arm RuleWorld permutation (preserves totals, alters paired n10/n01)",
         "paired learned_vs_no_rules.n10 mismatch",
-        lambda: verify_t139(proof_dir, eval_rows=permuted),
+        lambda: verify_ruleworld_confirm(proof_dir, eval_rows=permuted),
     )
 
-    with (proof_dir / "t57_activation_probe" / "predictions.csv").open("r", encoding="utf-8", newline="") as f:
-        t57_rows = list(csv.DictReader(f))
+    with (proof_dir / "activation_probe" / "predictions.csv").open("r", encoding="utf-8", newline="") as f:
+        probe_rows = list(csv.DictReader(f))
 
-    # 4. Injected dev/eval world leakage in T-57
-    leaked = [dict(r) for r in t57_rows]
+    # 4. Injected dev/eval world leakage in activation probe
+    leaked = [dict(r) for r in probe_rows]
     eval_world = next(r["world_group_id"] for r in leaked if r["split"] == "eval")
     for r in leaked:
         if r["split"] == "dev":
             r["world_group_id"] = eval_world
             break
     expect_fail(
-        "injected T-57 dev/eval world overlap",
+        "injected activation-probe dev/eval world overlap",
         "split leakage",
-        lambda: verify_t57(proof_dir, rows=leaked),
+        lambda: verify_activation_probe(proof_dir, rows=leaked),
     )
 
-    # 5. Inverted T-57 eval pred_probe scores (catches ROC AUC check)
-    inverted = [dict(r) for r in t57_rows]
+    # 5. Inverted activation-probe eval pred_probe scores (catches ROC AUC check)
+    inverted = [dict(r) for r in probe_rows]
     for r in inverted:
         if r["split"] == "eval":
             r["pred_probe"] = str(-float(r["pred_probe"]))
     expect_fail(
-        "inverted T-57 eval pred_probe scores",
+        "inverted activation-probe eval pred_probe scores",
         "auc_probe mismatch",
-        lambda: verify_t57(proof_dir, rows=inverted),
+        lambda: verify_activation_probe(proof_dir, rows=inverted),
     )
 
     print("[GREEN] Running full verification on intact bundle...")
