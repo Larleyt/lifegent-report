@@ -1,0 +1,91 @@
+{
+ "arms": {
+  "foreign_card": {
+   "episodes": 100,
+   "invalid_moves": 162,
+   "mean_spl": 0.34583166833166834,
+   "mean_steps": 12.17,
+   "multiline_moves": 45,
+   "reasoning_eos": 0,
+   "think_tokens": 939907,
+   "think_truncated": 11,
+   "turn_s": 24712.484,
+   "win_rate": 0.52,
+   "wins": 52
+  },
+  "none": {
+   "episodes": 100,
+   "invalid_moves": 166,
+   "mean_spl": 0.3320836385836386,
+   "mean_steps": 12.14,
+   "multiline_moves": 37,
+   "reasoning_eos": 0,
+   "think_tokens": 1009804,
+   "think_truncated": 4,
+   "turn_s": 26531.912,
+   "win_rate": 0.47,
+   "wins": 47
+  },
+  "relevant": {
+   "episodes": 100,
+   "invalid_moves": 108,
+   "mean_spl": 0.6091463536463536,
+   "mean_steps": 9.42,
+   "multiline_moves": 29,
+   "reasoning_eos": 0,
+   "think_tokens": 612721,
+   "think_truncated": 6,
+   "turn_s": 16207.953,
+   "win_rate": 0.72,
+   "wins": 72
+  }
+ },
+ "complete": true,
+ "foreign_card_minus_none_descriptive": {
+  "ci95_lower": -0.04,
+  "ci95_lower_pp": -4.0,
+  "ci95_upper": 0.14,
+  "ci95_upper_pp": 14.0,
+  "mean_diff": 0.05,
+  "mean_diff_pp": 5.0,
+  "n_pairs": 25,
+  "p": 0.4832758362081896
+ },
+ "manifest_sha256": "9e14519f309cd21e8a9e093acf80ad4521efadcb48c78d090c0ff6087dce79f8",
+ "mode": "stage2_reserve",
+ "pairs": 25,
+ "recall": {
+  "empty": 22,
+  "episodes": 100,
+  "foreign_hits": 14,
+  "own_hits": 64,
+  "worlds": 50,
+  "worlds_with_own_record": 32
+ },
+ "receipts_sha256": "2ebbec992bb739d53dab4bc7071c5023aaa32662645756273bae6431b95c5b35",
+ "relevant_minus_foreign_card": {
+  "ci95_lower": 0.12,
+  "ci95_lower_pp": 12.0,
+  "ci95_upper": 0.29,
+  "ci95_upper_pp": 29.0,
+  "mean_diff": 0.2,
+  "mean_diff_pp": 20.0,
+  "n_pairs": 25,
+  "p": 0.0008999550022498875
+ },
+ "relevant_minus_none": {
+  "ci95_lower": 0.16,
+  "ci95_lower_pp": 16.0,
+  "ci95_upper": 0.34,
+  "ci95_upper_pp": 34.0,
+  "mean_diff": 0.25,
+  "mean_diff_pp": 25.0,
+  "n_pairs": 25,
+  "p": 0.00034998250087495624
+ },
+ "rows": 300,
+ "schema": "t114-plan-v1",
+ "technical_stops": 0,
+ "units": 300,
+ "verdict": "pass"
+}

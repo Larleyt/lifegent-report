@@ -1,0 +1,121 @@
+{
+ "max_chars": 3200,
+ "max_rules": 12,
+ "rules": [
+  {
+   "condition": {
+    "load_gt": 29,
+    "section": "A"
+   },
+   "evidence_sessions": [
+    "t139-dev-14001-a1",
+    "t139-dev-14001-a2",
+    "t139-dev-14007-a1",
+    "t139-dev-14007-a2"
+   ],
+   "fix_signature": "apply rivet -> prepare coat -> run assemble",
+   "id": "R1",
+   "negative_scope": "section != A OR load_gt <= 29",
+   "rule": "apply rivet -> prepare coat -> run assemble",
+   "status": "active",
+   "support": 4,
+   "trigger": "apply rivet -> run assemble"
+  },
+  {
+   "condition": {
+    "marking": "gray"
+   },
+   "evidence_sessions": [
+    "t139-dev-14005-a1",
+    "t139-dev-14005-a2",
+    "t139-dev-14017-a1",
+    "t139-dev-14017-a2"
+   ],
+   "fix_signature": "apply torch -> run assemble",
+   "id": "R2",
+   "negative_scope": "marking != gray",
+   "rule": "apply torch -> run assemble",
+   "status": "active",
+   "support": 4,
+   "trigger": "apply rivet -> run assemble"
+  },
+  {
+   "condition": {
+    "material": "steel"
+   },
+   "evidence_sessions": [
+    "t139-dev-14004-a1",
+    "t139-dev-14004-a2",
+    "t139-dev-14010-a1",
+    "t139-dev-14010-a2",
+    "t139-dev-14016-a1",
+    "t139-dev-14016-a2"
+   ],
+   "fix_signature": "prepare anneal -> apply rivet -> run assemble",
+   "id": "R3",
+   "negative_scope": "material != steel",
+   "rule": "prepare anneal -> apply rivet -> run assemble",
+   "status": "active",
+   "support": 6,
+   "trigger": "apply rivet -> run assemble"
+  },
+  {
+   "condition": {
+    "marking": "yellow",
+    "section": "C"
+   },
+   "evidence_sessions": [
+    "t139-dev-14009-a1",
+    "t139-dev-14009-a2",
+    "t139-dev-14015-a1",
+    "t139-dev-14015-a2"
+   ],
+   "fix_signature": "prepare prime -> apply rivet -> run assemble",
+   "id": "R4",
+   "negative_scope": "marking != yellow OR section != C",
+   "rule": "prepare prime -> apply rivet -> run assemble",
+   "status": "active",
+   "support": 4,
+   "trigger": "apply rivet -> run assemble"
+  },
+  {
+   "condition": {
+    "material": "brass"
+   },
+   "evidence_sessions": [
+    "t139-dev-14002-a1",
+    "t139-dev-14002-a2",
+    "t139-dev-14008-a1",
+    "t139-dev-14008-a2",
+    "t139-dev-14014-a1",
+    "t139-dev-14014-a2"
+   ],
+   "fix_signature": "run assemble",
+   "id": "R5",
+   "negative_scope": "material != brass",
+   "rule": "run assemble",
+   "status": "active",
+   "support": 6,
+   "trigger": "apply rivet -> run assemble"
+  },
+  {
+   "condition": {
+    "load_gt": 38,
+    "marking": "red",
+    "material": "ceramic",
+    "section": "B"
+   },
+   "evidence_sessions": [
+    "t139-dev-14012-a1",
+    "t139-dev-14012-a2"
+   ],
+   "fix_signature": "split -> apply rivet -> run assemble",
+   "id": "R6",
+   "negative_scope": "material != ceramic OR marking != red OR section != B OR load_gt <= 38",
+   "rule": "split -> apply rivet -> run assemble",
+   "status": "active",
+   "support": 2,
+   "trigger": "apply rivet -> run assemble"
+  }
+ ]
+}

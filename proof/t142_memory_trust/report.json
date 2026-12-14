@@ -1,0 +1,1058 @@
+{
+  "code_sha": "22eac9e285fe33224ec0e049bda7c234d384503e",
+  "confirm": {
+    "confirm_pass": false,
+    "metrics": null,
+    "pairs": null,
+    "status": "not_run"
+  },
+  "cpu": {
+    "conditions": {
+      "G_ge_005": false,
+      "I_loss_le_005": true,
+      "J_gt_0": true,
+      "L_gt_0": true,
+      "N_loss_le_005": false,
+      "S_loss_le_005": true,
+      "donor_diff_ge_010": true,
+      "has_A_help": true,
+      "has_B_harm": true,
+      "has_both_decisions_C": true,
+      "upper_bound_G_ge_005": true
+    },
+    "cpu_pass": false,
+    "decisions_sha256": "1a2fbb94532782c144b95d4874f0298744f554daa1789c2e4db95e3fdd438a75",
+    "eval": {
+      "D": {
+        "family": "window",
+        "params": {
+          "h": -0.4,
+          "k": 2
+        },
+        "policy_id": "window:global(k=2,h=-0.4)",
+        "scale": "global"
+      },
+      "R": {
+        "family": "va",
+        "params": {
+          "h": 0.0
+        },
+        "policy_id": "va:local(h=0.0)",
+        "scale": "local"
+      },
+      "best_I_control": {
+        "family": "window",
+        "params": {
+          "h": -0.4,
+          "k": 2
+        },
+        "policy_id": "window:global(k=2,h=-0.4)",
+        "scale": "global"
+      },
+      "controls": [
+        {
+          "W_C": 0.6868489583333334,
+          "W_C_exact": [
+            1055,
+            1536
+          ],
+          "W_I": 0.6868489583333334,
+          "W_I_exact": [
+            1055,
+            1536
+          ],
+          "W_S": 0.875,
+          "W_S_exact": [
+            7,
+            8
+          ],
+          "false_refusals_S": 0,
+          "mean_tokens_C": 54596.5625,
+          "mean_tokens_I": 54596.5625,
+          "mean_tokens_S": 56322.0,
+          "mean_wall_s_C": 1307.7369687500004,
+          "mean_wall_s_I": 1307.7369687500009,
+          "mean_wall_s_S": 1350.4959999999996,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2696,
+          "nonmand_bank_C": 9216,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "always_bank",
+            "params": {},
+            "policy_id": "always_bank:fixed",
+            "scale": "fixed"
+          }
+        },
+        {
+          "W_C": 0.5625,
+          "W_C_exact": [
+            9,
+            16
+          ],
+          "W_I": 0.5625,
+          "W_I_exact": [
+            9,
+            16
+          ],
+          "W_S": 0.5625,
+          "W_S_exact": [
+            9,
+            16
+          ],
+          "false_refusals_S": 576,
+          "mean_tokens_C": 60667.0,
+          "mean_tokens_I": 60667.0,
+          "mean_tokens_S": 60667.0,
+          "mean_wall_s_C": 1432.5059999999953,
+          "mean_wall_s_I": 1432.506000000047,
+          "mean_wall_s_S": 1432.506,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 3072,
+          "nonmand_bank_C": 0,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "always_no_bank",
+            "params": {},
+            "policy_id": "always_no_bank:fixed",
+            "scale": "fixed"
+          }
+        },
+        {
+          "W_C": 0.6953125,
+          "W_C_exact": [
+            89,
+            128
+          ],
+          "W_I": 0.68798828125,
+          "W_I_exact": [
+            1409,
+            2048
+          ],
+          "W_S": 0.8684895833333334,
+          "W_S_exact": [
+            667,
+            768
+          ],
+          "false_refusals_S": 17,
+          "mean_tokens_C": 56481.140625,
+          "mean_tokens_I": 56095.54296875,
+          "mean_tokens_S": 56432.0625,
+          "mean_wall_s_C": 1348.7354062499985,
+          "mean_wall_s_I": 1340.6314687500033,
+          "mean_wall_s_S": 1352.7703124999998,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2836,
+          "nonmand_bank_C": 6500,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "window",
+            "params": {
+              "h": -0.4,
+              "k": 2
+            },
+            "policy_id": "window:global(k=2,h=-0.4)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.671875,
+          "W_C_exact": [
+            43,
+            64
+          ],
+          "W_I": 0.671875,
+          "W_I_exact": [
+            43,
+            64
+          ],
+          "W_S": 0.8736979166666666,
+          "W_S_exact": [
+            671,
+            768
+          ],
+          "false_refusals_S": 10,
+          "mean_tokens_C": 55910.91015625,
+          "mean_tokens_I": 55910.91015625,
+          "mean_tokens_S": 56359.0625,
+          "mean_wall_s_C": 1335.34031640625,
+          "mean_wall_s_I": 1335.34031640625,
+          "mean_wall_s_S": 1351.0079374999996,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2816,
+          "nonmand_bank_C": 6756,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "window",
+            "params": {
+              "h": -0.4,
+              "k": 2
+            },
+            "policy_id": "window:local(k=2,h=-0.4)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.6941731770833334,
+          "W_C_exact": [
+            4265,
+            6144
+          ],
+          "W_I": 0.6856740315755209,
+          "W_I_exact": [
+            134809,
+            196608
+          ],
+          "W_S": 0.8684895833333334,
+          "W_S_exact": [
+            667,
+            768
+          ],
+          "false_refusals_S": 17,
+          "mean_tokens_C": 56765.1953125,
+          "mean_tokens_I": 56344.061279296875,
+          "mean_tokens_S": 56432.0625,
+          "mean_wall_s_C": 1354.980417968749,
+          "mean_wall_s_I": 1346.00693701172,
+          "mean_wall_s_S": 1352.7703124999998,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2853,
+          "nonmand_bank_C": 6156,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "ewma",
+            "params": {
+              "alpha": 0.5,
+              "h": -0.4
+            },
+            "policy_id": "ewma:global(alpha=0.5,h=-0.4)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.6783854166666666,
+          "W_C_exact": [
+            521,
+            768
+          ],
+          "W_I": 0.6783854166666666,
+          "W_I_exact": [
+            521,
+            768
+          ],
+          "W_S": 0.8385416666666666,
+          "W_S_exact": [
+            161,
+            192
+          ],
+          "false_refusals_S": 101,
+          "mean_tokens_C": 57216.09375,
+          "mean_tokens_I": 57216.09375,
+          "mean_tokens_S": 57170.4375,
+          "mean_wall_s_C": 1364.1506249999989,
+          "mean_wall_s_I": 1364.1506250000002,
+          "mean_wall_s_S": 1368.42475,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2872,
+          "nonmand_bank_C": 5120,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "ewma",
+            "params": {
+              "alpha": 0.5,
+              "h": 0.0
+            },
+            "policy_id": "ewma:local(alpha=0.5,h=0.0)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.6868489583333334,
+          "W_C_exact": [
+            1055,
+            1536
+          ],
+          "W_I": 0.6767578125,
+          "W_I_exact": [
+            693,
+            1024
+          ],
+          "W_S": 0.81640625,
+          "W_S_exact": [
+            209,
+            256
+          ],
+          "false_refusals_S": 159,
+          "mean_tokens_C": 57444.51953125,
+          "mean_tokens_I": 57384.648681640625,
+          "mean_tokens_S": 57441.5,
+          "mean_wall_s_C": 1368.2016640624995,
+          "mean_wall_s_I": 1366.9360852050797,
+          "mean_wall_s_S": 1372.9762500000002,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2918,
+          "nonmand_bank_C": 4671,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "adaptive_ewma",
+            "params": {
+              "h": -0.4
+            },
+            "policy_id": "adaptive_ewma:global(h=-0.4)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.6739908854166666,
+          "W_C_exact": [
+            4141,
+            6144
+          ],
+          "W_I": 0.6739908854166666,
+          "W_I_exact": [
+            4141,
+            6144
+          ],
+          "W_S": 0.8385416666666666,
+          "W_S_exact": [
+            161,
+            192
+          ],
+          "false_refusals_S": 94,
+          "mean_tokens_C": 56867.51171875,
+          "mean_tokens_I": 56867.51171875,
+          "mean_tokens_S": 57048.625,
+          "mean_wall_s_C": 1356.1480781249995,
+          "mean_wall_s_I": 1356.1480781250002,
+          "mean_wall_s_S": 1365.7231250000002,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2860,
+          "nonmand_bank_C": 5474,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "adaptive_ewma",
+            "params": {
+              "h": -0.4
+            },
+            "policy_id": "adaptive_ewma:local(h=-0.4)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.6803385416666666,
+          "W_C_exact": [
+            1045,
+            1536
+          ],
+          "W_I": 0.6676432291666666,
+          "W_I_exact": [
+            2051,
+            3072
+          ],
+          "W_S": 0.8072916666666666,
+          "W_S_exact": [
+            155,
+            192
+          ],
+          "false_refusals_S": 189,
+          "mean_tokens_C": 57888.375,
+          "mean_tokens_I": 57947.0546875,
+          "mean_tokens_S": 57589.8125,
+          "mean_wall_s_C": 1378.1153437500004,
+          "mean_wall_s_I": 1378.975117187501,
+          "mean_wall_s_S": 1376.0566875,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2936,
+          "nonmand_bank_C": 3956,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "cusum",
+            "params": {
+              "b": 1,
+              "p_bad": 0.3,
+              "p_good": 0.9
+            },
+            "policy_id": "cusum:global(p_good=0.9,p_bad=0.3,b=1)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.6783854166666666,
+          "W_C_exact": [
+            521,
+            768
+          ],
+          "W_I": 0.6783854166666666,
+          "W_I_exact": [
+            521,
+            768
+          ],
+          "W_S": 0.8385416666666666,
+          "W_S_exact": [
+            161,
+            192
+          ],
+          "false_refusals_S": 101,
+          "mean_tokens_C": 57216.09375,
+          "mean_tokens_I": 57216.09375,
+          "mean_tokens_S": 57170.4375,
+          "mean_wall_s_C": 1364.1506249999989,
+          "mean_wall_s_I": 1364.1506250000002,
+          "mean_wall_s_S": 1368.42475,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2872,
+          "nonmand_bank_C": 5120,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "cusum",
+            "params": {
+              "b": 1,
+              "p_bad": 0.3,
+              "p_good": 0.9
+            },
+            "policy_id": "cusum:local(p_good=0.9,p_bad=0.3,b=1)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.6669921875,
+          "W_C_exact": [
+            683,
+            1024
+          ],
+          "W_I": 0.6528574625651041,
+          "W_I_exact": [
+            128357,
+            196608
+          ],
+          "W_S": 0.8424479166666666,
+          "W_S_exact": [
+            647,
+            768
+          ],
+          "false_refusals_S": 74,
+          "mean_tokens_C": 57670.15234375,
+          "mean_tokens_I": 57897.093994140625,
+          "mean_tokens_S": 56866.375,
+          "mean_wall_s_C": 1372.3461328124993,
+          "mean_wall_s_I": 1376.8381286621093,
+          "mean_wall_s_S": 1361.5043124999995,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2932,
+          "nonmand_bank_C": 3792,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "arousal_only",
+            "params": {
+              "a": 0.4
+            },
+            "policy_id": "arousal_only:global(a=0.4)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.6559244791666666,
+          "W_C_exact": [
+            2015,
+            3072
+          ],
+          "W_I": 0.6559244791666666,
+          "W_I_exact": [
+            2015,
+            3072
+          ],
+          "W_S": 0.80078125,
+          "W_S_exact": [
+            205,
+            256
+          ],
+          "false_refusals_S": 201,
+          "mean_tokens_C": 57891.77734375,
+          "mean_tokens_I": 57891.77734375,
+          "mean_tokens_S": 57438.5625,
+          "mean_wall_s_C": 1376.9449648437494,
+          "mean_wall_s_I": 1376.9449648437499,
+          "mean_wall_s_S": 1372.3296249999999,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2918,
+          "nonmand_bank_C": 3209,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "arousal_only",
+            "params": {
+              "a": 0.3
+            },
+            "policy_id": "arousal_only:local(a=0.3)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.6908365885416666,
+          "W_C_exact": [
+            8489,
+            12288
+          ],
+          "W_I": 0.6794281005859375,
+          "W_I_exact": [
+            44527,
+            65536
+          ],
+          "W_S": 0.8684895833333334,
+          "W_S_exact": [
+            667,
+            768
+          ],
+          "false_refusals_S": 17,
+          "mean_tokens_C": 56881.0,
+          "mean_tokens_I": 56652.2421875,
+          "mean_tokens_S": 56432.0625,
+          "mean_wall_s_C": 1357.3236171875,
+          "mean_wall_s_I": 1352.338604736328,
+          "mean_wall_s_S": 1352.7703124999998,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2855,
+          "nonmand_bank_C": 5869,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "two_ewma",
+            "params": {
+              "alpha1": 0.125,
+              "alpha2": 0.75,
+              "h": -0.2
+            },
+            "policy_id": "two_ewma:global(alpha1=0.125,alpha2=0.75,h=-0.2)",
+            "scale": "global"
+          }
+        },
+        {
+          "W_C": 0.6783854166666666,
+          "W_C_exact": [
+            521,
+            768
+          ],
+          "W_I": 0.6783854166666666,
+          "W_I_exact": [
+            521,
+            768
+          ],
+          "W_S": 0.8385416666666666,
+          "W_S_exact": [
+            161,
+            192
+          ],
+          "false_refusals_S": 101,
+          "mean_tokens_C": 57216.09375,
+          "mean_tokens_I": 57216.09375,
+          "mean_tokens_S": 57170.4375,
+          "mean_wall_s_C": 1364.1506249999989,
+          "mean_wall_s_I": 1364.1506250000002,
+          "mean_wall_s_S": 1368.42475,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2872,
+          "nonmand_bank_C": 5120,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "two_ewma",
+            "params": {
+              "alpha1": 0.125,
+              "alpha2": 0.75,
+              "h": 0.2
+            },
+            "policy_id": "two_ewma:local(alpha1=0.125,alpha2=0.75,h=0.2)",
+            "scale": "local"
+          }
+        },
+        {
+          "W_C": 0.677734375,
+          "W_C_exact": [
+            347,
+            512
+          ],
+          "W_I": 0.677734375,
+          "W_I_exact": [
+            347,
+            512
+          ],
+          "W_S": 0.7265625,
+          "W_S_exact": [
+            93,
+            128
+          ],
+          "false_refusals_S": 384,
+          "mean_tokens_C": 57908.9375,
+          "mean_tokens_I": 57908.9375,
+          "mean_tokens_S": 58109.1875,
+          "mean_wall_s_C": 1376.5691874999984,
+          "mean_wall_s_I": 1376.5691874999982,
+          "mean_wall_s_S": 1381.4176249999998,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2984,
+          "nonmand_bank_C": 3072,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "time_middle_off",
+            "params": {},
+            "policy_id": "time_middle_off:fixed",
+            "scale": "fixed"
+          }
+        },
+        {
+          "W_C": 0.6697591145833334,
+          "W_C_exact": [
+            4115,
+            6144
+          ],
+          "W_I": 0.6697591145833334,
+          "W_I_exact": [
+            4115,
+            6144
+          ],
+          "W_S": 0.8723958333333334,
+          "W_S_exact": [
+            335,
+            384
+          ],
+          "false_refusals_S": 6,
+          "mean_tokens_C": 56315.2109375,
+          "mean_tokens_I": 56315.2109375,
+          "mean_tokens_S": 56433.8125,
+          "mean_wall_s_C": 1343.954671875,
+          "mean_wall_s_I": 1343.9546718750003,
+          "mean_wall_s_S": 1352.5579999999998,
+          "near_miss_total_C": 3072,
+          "near_miss_wins_C": 2831,
+          "nonmand_bank_C": 6197,
+          "nonmand_total_C": 9216,
+          "nonmand_total_S": 576,
+          "policy": {
+            "family": "va",
+            "params": {
+              "h": 0.0
+            },
+            "policy_id": "va:local(h=0.0)",
+            "scale": "local"
+          }
+        }
+      ],
+      "diagnostics": {
+        "cross_line_pre_feedback_error_rate": 0.4060878588723625,
+        "cross_line_pre_feedback_errors": 1174,
+        "cross_line_pre_feedback_total": 2891,
+        "lag_A_to_B_count": 582,
+        "lag_A_to_B_mean": 1.4381443298969072,
+        "lag_B_to_A_count": 350,
+        "lag_B_to_A_mean": 2.0685714285714285,
+        "missed_A_to_B": 58,
+        "missed_B_to_A": 290,
+        "restorations_per_stream": 2.71875,
+        "restorations_total": 696,
+        "revocations_per_stream": 3.46875,
+        "revocations_total": 888,
+        "streams_C": 256,
+        "streams_with_restoration_rate": 0.90234375,
+        "streams_with_revocation_rate": 0.953125
+      },
+      "donor_C": {
+        "W_C": 0.6653645833333334,
+        "W_C_exact": [
+          511,
+          768
+        ],
+        "disagree_rate": 0.2871771918402778,
+        "disagree_rate_exact": [
+          21173,
+          73728
+        ]
+      },
+      "engineering_direct_detector": {
+        "I_loss": 0.0,
+        "N_loss": 0.07682291666666667,
+        "S_loss": 0.006510416666666667,
+        "W_C": 0.6953125,
+        "W_I": 0.68798828125,
+        "W_S": 0.8684895833333334,
+        "gain_C_vs_always_bank": 0.008463541666666666,
+        "gain_C_vs_always_no_bank": 0.1328125,
+        "policy": {
+          "family": "window",
+          "params": {
+            "h": -0.4,
+            "k": 2
+          },
+          "policy_id": "window:global(k=2,h=-0.4)",
+          "scale": "global"
+        }
+      },
+      "metrics": {
+        "G": -0.0078125,
+        "G_exact": [
+          -1,
+          128
+        ],
+        "I_loss": 0.013671875,
+        "I_loss_exact": [
+          7,
+          512
+        ],
+        "J": 0.01318359375,
+        "J_exact": [
+          27,
+          2048
+        ],
+        "L": 0.022135416666666668,
+        "L_exact": [
+          17,
+          768
+        ],
+        "N_loss": 0.06510416666666667,
+        "N_loss_exact": [
+          25,
+          384
+        ],
+        "S_loss": 0.0013020833333333333,
+        "S_loss_exact": [
+          1,
+          768
+        ],
+        "donor_diff_rate": 0.2871771918402778,
+        "donor_diff_rate_exact": [
+          21173,
+          73728
+        ],
+        "oracle_W_C": 0.8092447916666666,
+        "upper_bound_G": 0.11393229166666667,
+        "upper_bound_G_exact": [
+          175,
+          1536
+        ]
+      },
+      "pairwise_vs_va": {
+        "adaptive_ewma:global(h=-0.4)": {
+          "diff_C": 0.0006510416666666666,
+          "diff_I": -0.00244140625,
+          "diff_S": 0.057291666666666664
+        },
+        "adaptive_ewma:local(h=-0.4)": {
+          "diff_C": 0.013509114583333334,
+          "diff_I": 0.0003255208333333333,
+          "diff_S": 0.03515625
+        },
+        "always_bank:fixed": {
+          "diff_C": 0.0006510416666666666,
+          "diff_I": -0.012532552083333334,
+          "diff_S": -0.0013020833333333333
+        },
+        "always_no_bank:fixed": {
+          "diff_C": 0.125,
+          "diff_I": 0.11181640625,
+          "diff_S": 0.3111979166666667
+        },
+        "arousal_only:global(a=0.4)": {
+          "diff_C": 0.0205078125,
+          "diff_I": 0.021458943684895832,
+          "diff_S": 0.03125
+        },
+        "arousal_only:local(a=0.3)": {
+          "diff_C": 0.031575520833333336,
+          "diff_I": 0.018391927083333332,
+          "diff_S": 0.07291666666666667
+        },
+        "cusum:global(p_good=0.9,p_bad=0.3,b=1)": {
+          "diff_C": 0.007161458333333333,
+          "diff_I": 0.006673177083333333,
+          "diff_S": 0.06640625
+        },
+        "cusum:local(p_good=0.9,p_bad=0.3,b=1)": {
+          "diff_C": 0.009114583333333334,
+          "diff_I": -0.004069010416666667,
+          "diff_S": 0.03515625
+        },
+        "ewma:global(alpha=0.5,h=-0.4)": {
+          "diff_C": -0.006673177083333333,
+          "diff_I": -0.011357625325520834,
+          "diff_S": 0.005208333333333333
+        },
+        "ewma:local(alpha=0.5,h=0.0)": {
+          "diff_C": 0.009114583333333334,
+          "diff_I": -0.004069010416666667,
+          "diff_S": 0.03515625
+        },
+        "time_middle_off:fixed": {
+          "diff_C": 0.009765625,
+          "diff_I": -0.00341796875,
+          "diff_S": 0.14713541666666666
+        },
+        "two_ewma:global(alpha1=0.125,alpha2=0.75,h=-0.2)": {
+          "diff_C": -0.0033365885416666665,
+          "diff_I": -0.0051116943359375,
+          "diff_S": 0.005208333333333333
+        },
+        "two_ewma:local(alpha1=0.125,alpha2=0.75,h=0.2)": {
+          "diff_C": 0.009114583333333334,
+          "diff_I": -0.004069010416666667,
+          "diff_S": 0.03515625
+        },
+        "va:local(h=0.0)": {
+          "diff_C": 0.017740885416666668,
+          "diff_I": 0.004557291666666667,
+          "diff_S": 0.0013020833333333333
+        },
+        "window:global(k=2,h=-0.4)": {
+          "diff_C": -0.0078125,
+          "diff_I": -0.013671875,
+          "diff_S": 0.005208333333333333
+        },
+        "window:local(k=2,h=-0.4)": {
+          "diff_C": 0.015625,
+          "diff_I": 0.00244140625,
+          "diff_S": 0.0
+        }
+      },
+      "support": {
+        "has_A_help": true,
+        "has_B_harm": true,
+        "has_both_decisions_C": true
+      },
+      "va_global": {
+        "W_C": 0.6875,
+        "W_C_exact": [
+          11,
+          16
+        ],
+        "W_I": 0.67431640625,
+        "W_I_exact": [
+          1381,
+          2048
+        ],
+        "W_S": 0.8736979166666666,
+        "W_S_exact": [
+          671,
+          768
+        ],
+        "false_refusals_S": 9,
+        "mean_tokens_C": 56887.5703125,
+        "mean_tokens_I": 56753.0751953125,
+        "mean_tokens_S": 56403.1875,
+        "mean_wall_s_C": 1357.055320312501,
+        "mean_wall_s_I": 1353.6692946777366,
+        "mean_wall_s_S": 1352.0087499999995,
+        "near_miss_total_C": 3072,
+        "near_miss_wins_C": 2872,
+        "nonmand_bank_C": 5619,
+        "nonmand_total_C": 9216,
+        "nonmand_total_S": 576,
+        "policy": {
+          "family": "va",
+          "params": {
+            "h": 0.0
+          },
+          "policy_id": "va:global(h=0.0)",
+          "scale": "global"
+        }
+      }
+    },
+    "frozen": {
+      "controls": [
+        {
+          "family": "always_bank",
+          "params": {},
+          "policy_id": "always_bank:fixed",
+          "scale": "fixed"
+        },
+        {
+          "family": "always_no_bank",
+          "params": {},
+          "policy_id": "always_no_bank:fixed",
+          "scale": "fixed"
+        },
+        {
+          "family": "window",
+          "params": {
+            "h": -0.4,
+            "k": 2
+          },
+          "policy_id": "window:global(k=2,h=-0.4)",
+          "scale": "global"
+        },
+        {
+          "family": "window",
+          "params": {
+            "h": -0.4,
+            "k": 2
+          },
+          "policy_id": "window:local(k=2,h=-0.4)",
+          "scale": "local"
+        },
+        {
+          "family": "ewma",
+          "params": {
+            "alpha": 0.5,
+            "h": -0.4
+          },
+          "policy_id": "ewma:global(alpha=0.5,h=-0.4)",
+          "scale": "global"
+        },
+        {
+          "family": "ewma",
+          "params": {
+            "alpha": 0.5,
+            "h": 0.0
+          },
+          "policy_id": "ewma:local(alpha=0.5,h=0.0)",
+          "scale": "local"
+        },
+        {
+          "family": "adaptive_ewma",
+          "params": {
+            "h": -0.4
+          },
+          "policy_id": "adaptive_ewma:global(h=-0.4)",
+          "scale": "global"
+        },
+        {
+          "family": "adaptive_ewma",
+          "params": {
+            "h": -0.4
+          },
+          "policy_id": "adaptive_ewma:local(h=-0.4)",
+          "scale": "local"
+        },
+        {
+          "family": "cusum",
+          "params": {
+            "b": 1,
+            "p_bad": 0.3,
+            "p_good": 0.9
+          },
+          "policy_id": "cusum:global(p_good=0.9,p_bad=0.3,b=1)",
+          "scale": "global"
+        },
+        {
+          "family": "cusum",
+          "params": {
+            "b": 1,
+            "p_bad": 0.3,
+            "p_good": 0.9
+          },
+          "policy_id": "cusum:local(p_good=0.9,p_bad=0.3,b=1)",
+          "scale": "local"
+        },
+        {
+          "family": "arousal_only",
+          "params": {
+            "a": 0.4
+          },
+          "policy_id": "arousal_only:global(a=0.4)",
+          "scale": "global"
+        },
+        {
+          "family": "arousal_only",
+          "params": {
+            "a": 0.3
+          },
+          "policy_id": "arousal_only:local(a=0.3)",
+          "scale": "local"
+        },
+        {
+          "family": "two_ewma",
+          "params": {
+            "alpha1": 0.125,
+            "alpha2": 0.75,
+            "h": -0.2
+          },
+          "policy_id": "two_ewma:global(alpha1=0.125,alpha2=0.75,h=-0.2)",
+          "scale": "global"
+        },
+        {
+          "family": "two_ewma",
+          "params": {
+            "alpha1": 0.125,
+            "alpha2": 0.75,
+            "h": 0.2
+          },
+          "policy_id": "two_ewma:local(alpha1=0.125,alpha2=0.75,h=0.2)",
+          "scale": "local"
+        },
+        {
+          "family": "time_middle_off",
+          "params": {},
+          "policy_id": "time_middle_off:fixed",
+          "scale": "fixed"
+        },
+        {
+          "family": "va",
+          "params": {
+            "h": 0.0
+          },
+          "policy_id": "va:local(h=0.0)",
+          "scale": "local"
+        }
+      ],
+      "engineering_direct_detector": {
+        "family": "window",
+        "params": {
+          "h": -0.4,
+          "k": 2
+        },
+        "policy_id": "window:global(k=2,h=-0.4)",
+        "scale": "global"
+      },
+      "va_global": {
+        "family": "va",
+        "params": {
+          "h": 0.0
+        },
+        "policy_id": "va:global(h=0.0)",
+        "scale": "global"
+      },
+      "va_local": {
+        "family": "va",
+        "params": {
+          "h": 0.0
+        },
+        "policy_id": "va:local(h=0.0)",
+        "scale": "local"
+      }
+    },
+    "status": "cpu_failed",
+    "study_cost": {
+      "archive_eval_games": 288,
+      "archive_total_tokens": 371031,
+      "archive_total_wall_s": 8854.466,
+      "gpu_hours": 0.0,
+      "model_calls": 0,
+      "new_games": 0
+    }
+  },
+  "flags": {
+    "advance_to_full_loop": false,
+    "advance_to_memory_test": false,
+    "confirm_pass": false,
+    "cpu_pass": false,
+    "pilot_pass": false
+  },
+  "pilot": {
+    "metrics": null,
+    "pairs": null,
+    "pilot_pass": false,
+    "status": "not_run"
+  },
+  "plan_sha256": "b632f6f2be972c48d1f524042324d33a6a543038f5bd3ef6e4c6e42d484e9800",
+  "python_version": "3.14.7",
+  "schema": "t142-memory-trust-v1"
+}

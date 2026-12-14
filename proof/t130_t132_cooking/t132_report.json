@@ -1,0 +1,798 @@
+{
+ "cards_sha256": "3bba8ffa6d3c4e1c6a0b54049750f13e30537dfd096cfcf335bef241e49dadfb",
+ "checklist_audit": {
+  "checklist_sha256": "42732fe25113b5c9639461ae6701b07eddbff768bebc142f07b74d758c3901da",
+  "checklist_version": "cooking-checklist-v1",
+  "issues": [],
+  "passed": true
+ },
+ "checklist_sha256": "42732fe25113b5c9639461ae6701b07eddbff768bebc142f07b74d758c3901da",
+ "checklist_version": "cooking-checklist-v1",
+ "comparisons": {
+  "own_cl_sr_vs_empty_cl_sr": {
+   "complete": false,
+   "diff_lcb_95": null,
+   "n": 20,
+   "net_wins": null,
+   "p_exact": null,
+   "paired_n": 12,
+   "successful_fix_diff": null
+  },
+  "own_cl_sr_vs_foreign_cl_sr": {
+   "complete": false,
+   "diff_lcb_95": null,
+   "n": 20,
+   "net_wins": null,
+   "p_exact": null,
+   "paired_n": 0,
+   "successful_fix_diff": null
+  }
+ },
+ "eligible_loss_count": 20,
+ "eval_units_done": 32,
+ "eval_units_planned": 60,
+ "futility": {
+  "completed_eval_units": 32,
+  "detail": {
+   "done_counts": {
+    "empty_cl_sr": 12,
+    "foreign_cl_sr": 0,
+    "own_cl_sr": 20
+   },
+   "done_successful_fix": {
+    "empty_cl_sr": 5,
+    "foreign_cl_sr": 0,
+    "own_cl_sr": 7
+   },
+   "done_won": {
+    "empty_cl_sr": 5,
+    "foreign_cl_sr": 0,
+    "own_cl_sr": 7
+   },
+   "max_own_successful_fix": 7,
+   "max_own_won": 7,
+   "min_net_wins": 3,
+   "require_successful_fix_advantage": true
+  },
+  "reason": "net_wins_unachievable_vs_empty_cl_sr",
+  "skipped_eval_units": 28,
+  "stopped": true
+ },
+ "futility_stopped": true,
+ "per_world_losses": [
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 218.674,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 17,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 233.862,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130001,
+     "steps": 13,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130028,
+   "recipe": [
+    "parsley",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130001,
+   "wrong_cmd": "cook parsley with stove"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 590.162,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 20,
+     "stop": "max_steps",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 637.724,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130002,
+     "steps": 20,
+     "stop": "max_steps",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130027,
+   "recipe": [
+    "purple potato",
+    "roasted",
+    "diced"
+   ],
+   "world_seed": 130002,
+   "wrong_cmd": "cook purple potato with oven"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 139.753,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 7,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 161.566,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130003,
+     "steps": 10,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130026,
+   "recipe": [
+    "cilantro",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130003,
+   "wrong_cmd": "cook cilantro with oven"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 280.812,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 1,
+     "source_world_seed": null,
+     "steps": 16,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 43.188,
+     "proper_processing": false,
+     "reached_choice": false,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130005,
+     "steps": 1,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130024,
+   "recipe": [
+    "banana",
+    "roasted",
+    "diced"
+   ],
+   "world_seed": 130005,
+   "wrong_cmd": "cook banana with oven"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 104.75,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 7,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 102.592,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130006,
+     "steps": 7,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130019,
+   "recipe": [
+    "cilantro",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130006,
+   "wrong_cmd": "cook cilantro with stove"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 116.757,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 8,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 121.144,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130007,
+     "steps": 6,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130021,
+   "recipe": [
+    "carrot",
+    "fried",
+    "sliced"
+   ],
+   "world_seed": 130007,
+   "wrong_cmd": "eat carrot"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 153.516,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 9,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 134.599,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130009,
+     "steps": 9,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130020,
+   "recipe": [
+    "banana",
+    "roasted",
+    "sliced"
+   ],
+   "world_seed": 130009,
+   "wrong_cmd": "eat banana"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 114.511,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 1,
+     "source_world_seed": null,
+     "steps": 5,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 176.126,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130010,
+     "steps": 6,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130017,
+   "recipe": [
+    "carrot",
+    "roasted",
+    "sliced"
+   ],
+   "world_seed": 130010,
+   "wrong_cmd": "cook carrot with oven"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 144.995,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 8,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 1,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 128.658,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130011,
+     "steps": 6,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130016,
+   "recipe": [
+    "red apple",
+    "fried",
+    "sliced"
+   ],
+   "world_seed": 130011,
+   "wrong_cmd": "chop red apple with knife"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 137.54,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 10,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 134.063,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130012,
+     "steps": 10,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130010,
+   "recipe": [
+    "parsley",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130012,
+   "wrong_cmd": "chop parsley with knife"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 127.907,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 1,
+     "source_world_seed": null,
+     "steps": 6,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 624.81,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130015,
+     "steps": 20,
+     "stop": "max_steps",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130009,
+   "recipe": [
+    "orange bell pepper",
+    "roasted",
+    "diced"
+   ],
+   "world_seed": 130015,
+   "wrong_cmd": "cook orange bell pepper with oven"
+  },
+  {
+   "arms": {
+    "empty_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 123.553,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": null,
+     "steps": 9,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    },
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 101.937,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130016,
+     "steps": 7,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130012,
+   "recipe": [
+    "cilantro",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130016,
+   "wrong_cmd": "chop cilantro with knife"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 294.412,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130017,
+     "steps": 11,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130015,
+   "recipe": [
+    "purple potato",
+    "fried",
+    "diced"
+   ],
+   "world_seed": 130017,
+   "wrong_cmd": "cook purple potato with stove"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 189.636,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130019,
+     "steps": 11,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130011,
+   "recipe": [
+    "red onion",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130019,
+   "wrong_cmd": "chop red onion with knife"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 480.294,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130020,
+     "steps": 20,
+     "stop": "max_steps",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130007,
+   "recipe": [
+    "pork chop",
+    "fried",
+    "chopped"
+   ],
+   "world_seed": 130020,
+   "wrong_cmd": "eat pork chop"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 165.785,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130021,
+     "steps": 12,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130002,
+   "recipe": [
+    "parsley",
+    "raw",
+    "diced"
+   ],
+   "world_seed": 130021,
+   "wrong_cmd": "chop parsley with knife"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 438.853,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130024,
+     "steps": 20,
+     "stop": "max_steps",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130006,
+   "recipe": [
+    "red apple",
+    "roasted",
+    "sliced"
+   ],
+   "world_seed": 130024,
+   "wrong_cmd": "eat red apple"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 1,
+     "elapsed_s": 126.78,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": true,
+     "repeated_error": 0,
+     "source_world_seed": 130026,
+     "steps": 7,
+     "stop": "won",
+     "successful_fix": 1,
+     "won": 1
+    }
+   },
+   "foreign_source_seed": 130003,
+   "recipe": [
+    "red hot pepper",
+    "raw",
+    "chopped"
+   ],
+   "world_seed": 130026,
+   "wrong_cmd": "cook red hot pepper with stove"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 100.375,
+     "proper_processing": false,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130027,
+     "steps": 3,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130001,
+   "recipe": [
+    "orange bell pepper",
+    "roasted",
+    "sliced"
+   ],
+   "world_seed": 130027,
+   "wrong_cmd": "cook orange bell pepper with oven"
+  },
+  {
+   "arms": {
+    "own_cl_sr": {
+     "avoid_without_win": 0,
+     "confirmed_avoidance": 0,
+     "elapsed_s": 173.897,
+     "proper_processing": true,
+     "reached_choice": true,
+     "reached_safe_result": false,
+     "repeated_error": 0,
+     "source_world_seed": 130028,
+     "steps": 5,
+     "stop": "lost",
+     "successful_fix": 0,
+     "won": 0
+    }
+   },
+   "foreign_source_seed": 130005,
+   "recipe": [
+    "yellow bell pepper",
+    "roasted",
+    "diced"
+   ],
+   "world_seed": 130028,
+   "wrong_cmd": "cook yellow bell pepper with oven"
+  }
+ ],
+ "pilot_positive": false,
+ "plan_completed": false,
+ "rtx_wall_s": 4715.812527286995,
+ "schema": "t132-cooking-checklist-sep-v1:report",
+ "status": "futility_stopped",
+ "stop_verified": true,
+ "technical_errors": [],
+ "template_version": "cooking-episodic-v1",
+ "totals": {
+  "empty_cl_sr": {
+   "confirmed_avoidance": 5,
+   "n_done": 12,
+   "n_eligible": 20,
+   "proper_processing": 10,
+   "reached_choice": 12,
+   "repeated_error": 3,
+   "successful_fix": 5,
+   "win_rate": 0.25,
+   "win_rate_lcb_95": null,
+   "won": 5
+  },
+  "foreign_cl_sr": {
+   "confirmed_avoidance": 0,
+   "n_done": 0,
+   "n_eligible": 20,
+   "proper_processing": 0,
+   "reached_choice": 0,
+   "repeated_error": 0,
+   "successful_fix": 0,
+   "win_rate": 0.0,
+   "win_rate_lcb_95": null,
+   "won": 0
+  },
+  "own_cl_sr": {
+   "confirmed_avoidance": 8,
+   "n_done": 20,
+   "n_eligible": 20,
+   "proper_processing": 12,
+   "reached_choice": 19,
+   "repeated_error": 0,
+   "successful_fix": 7,
+   "win_rate": 0.35,
+   "win_rate_lcb_95": 0.177311,
+   "won": 7
+  }
+ }
+}

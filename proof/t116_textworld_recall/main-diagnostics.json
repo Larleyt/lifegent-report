@@ -1,0 +1,72 @@
+{
+  "run_report_sha256": "ef1f3a62370ed6ceec334182fb35b924520d523616436ed846f0217cf46c668c",
+  "unit": "model episode (two repeats per world and arm)",
+  "descriptive_posthoc_by_fixed_retrieval": {
+    "empty": {
+      "worlds": 11,
+      "arms": {
+        "foreign_card": {
+          "episodes": 22,
+          "wins": 2,
+          "think_tokens": 281580
+        },
+        "relevant": {
+          "episodes": 22,
+          "wins": 3,
+          "think_tokens": 280056
+        },
+        "none": {
+          "episodes": 22,
+          "wins": 6,
+          "think_tokens": 256909
+        }
+      }
+    },
+    "foreign": {
+      "worlds": 7,
+      "arms": {
+        "foreign_card": {
+          "episodes": 14,
+          "wins": 3,
+          "think_tokens": 154246
+        },
+        "relevant": {
+          "episodes": 14,
+          "wins": 5,
+          "think_tokens": 164157
+        },
+        "none": {
+          "episodes": 14,
+          "wins": 0,
+          "think_tokens": 195840
+        }
+      }
+    },
+    "own": {
+      "worlds": 32,
+      "arms": {
+        "relevant": {
+          "episodes": 64,
+          "wins": 64,
+          "think_tokens": 168508
+        },
+        "none": {
+          "episodes": 64,
+          "wins": 41,
+          "think_tokens": 557055
+        },
+        "foreign_card": {
+          "episodes": 64,
+          "wins": 47,
+          "think_tokens": 504081
+        }
+      }
+    }
+  },
+  "empty_input_equivalence": {
+    "triplets": 22,
+    "same_initial_input_sha_and_seed": 22,
+    "different_outcomes": 5,
+    "different_commands": 21
+  }
+}

@@ -1,0 +1,234 @@
+{
+ "E": {
+  "alpha": 0.05,
+  "gen_per_turn_ratio_repeat_over_shuffled": 1.080605952692283,
+  "hypothesis": "homeostat-on-repeat gen_per_turn < homeostat-shuffled",
+  "mean_diff": -31.055243509204907,
+  "mean_diff_repeat_minus_shuffled": 31.055243509204907,
+  "n_clusters": 20,
+  "one_sided": true,
+  "outcome_row": "E: нет",
+  "p": 0.7453627318634068
+ },
+ "budget_cuts": {
+  "homeostat-on": {
+   "budget_below_full_share_of_steps": null,
+   "think_truncated_budget_share_of_turns": 0.03310344827586207
+  },
+  "homeostat-on-repeat": {
+   "budget_below_full_share_of_steps": 0.28067885117493474,
+   "think_truncated_budget_share_of_turns": 0.009138381201044387
+  },
+  "homeostat-shuffled": {
+   "budget_below_full_share_of_steps": 0.3176761433868974,
+   "think_truncated_budget_share_of_turns": 0.0815822002472188
+  }
+ },
+ "descriptive": {
+  "base": {
+   "answer_per_turn": 4.284876905041032,
+   "episodes": 40,
+   "gen_per_turn": 957.0023446658851,
+   "mean_tokens_per_step_noncrit": null,
+   "mean_turns": 21.325,
+   "success_rate": 0.5,
+   "think_per_turn": 952.7174677608441,
+   "think_truncated_budget": 0,
+   "think_truncated_budget_share_of_turns": 0.0,
+   "think_truncated_share_of_turns": 0.009378663540445486
+  },
+  "base-repeat": {
+   "answer_per_turn": 4.885150812064965,
+   "episodes": 40,
+   "gen_per_turn": 877.0023201856148,
+   "mean_tokens_per_step_noncrit": null,
+   "mean_turns": 21.55,
+   "success_rate": 0.525,
+   "think_per_turn": 872.1171693735499,
+   "think_truncated_budget": 0,
+   "think_truncated_budget_share_of_turns": 0.0,
+   "think_truncated_share_of_turns": 0.004640371229698376
+  },
+  "homeostat-on": {
+   "answer_per_turn": 4.343448275862069,
+   "episodes": 40,
+   "gen_per_turn": 690.191724137931,
+   "mean_tokens_per_step_noncrit": 691.8203883495146,
+   "mean_turns": 18.125,
+   "success_rate": 0.7,
+   "think_per_turn": 685.8482758620689,
+   "think_truncated_budget": 24,
+   "think_truncated_budget_share_of_turns": 0.03310344827586207,
+   "think_truncated_share_of_turns": 0.0
+  },
+  "homeostat-on-repeat": {
+   "answer_per_turn": 4.613577023498695,
+   "episodes": 40,
+   "gen_per_turn": 732.7349869451697,
+   "mean_tokens_per_step_noncrit": 742.7876588021778,
+   "mean_turns": 19.15,
+   "success_rate": 0.575,
+   "think_per_turn": 728.121409921671,
+   "think_truncated_budget": 7,
+   "think_truncated_budget_share_of_turns": 0.009138381201044387,
+   "think_truncated_share_of_turns": 0.0039164490861618795
+  },
+  "homeostat-shuffled": {
+   "answer_per_turn": 4.864029666254635,
+   "episodes": 40,
+   "gen_per_turn": 678.0778739184178,
+   "mean_tokens_per_step_noncrit": 746.5199275362319,
+   "mean_turns": 20.225,
+   "success_rate": 0.55,
+   "think_per_turn": 673.2138442521632,
+   "think_truncated_budget": 66,
+   "think_truncated_budget_share_of_turns": 0.0815822002472188,
+   "think_truncated_share_of_turns": 0.0012360939431396785
+  },
+  "interocept-on": {
+   "answer_per_turn": 11.08366533864542,
+   "episodes": 40,
+   "gen_per_turn": 716.7742363877823,
+   "mean_tokens_per_step_noncrit": null,
+   "mean_turns": 18.825,
+   "success_rate": 0.625,
+   "think_per_turn": 705.6905710491368,
+   "think_truncated_budget": 0,
+   "think_truncated_budget_share_of_turns": 0.0,
+   "think_truncated_share_of_turns": 0.00398406374501992
+  },
+  "interocept-shuffled": {
+   "answer_per_turn": 11.763428571428571,
+   "episodes": 40,
+   "gen_per_turn": 787.5462857142857,
+   "mean_tokens_per_step_noncrit": null,
+   "mean_turns": 21.875,
+   "success_rate": 0.55,
+   "think_per_turn": 775.7828571428571,
+   "think_truncated_budget": 0,
+   "think_truncated_budget_share_of_turns": 0.0,
+   "think_truncated_share_of_turns": 0.005714285714285714
+  }
+ },
+ "exploratory_pairs": {
+  "P_interocept-shuffled_vs_base": {
+   "gen_per_turn": {
+    "mean_diff": -122.12058430671159,
+    "n_clusters": 20,
+    "p": 0.04244787760611969
+   },
+   "gen_per_turn_ratio": 0.8229303617738146,
+   "success": {
+    "mean_diff": 0.05,
+    "n_clusters": 20,
+    "p": 0.8097595120243988
+   }
+  },
+  "P_interocept-shuffled_vs_base-repeat": {
+   "gen_per_turn": {
+    "mean_diff": -65.01490934442063,
+    "n_clusters": 20,
+    "p": 0.18764061796910156
+   },
+   "gen_per_turn_ratio": 0.8979979500483007,
+   "success": {
+    "mean_diff": 0.025,
+    "n_clusters": 20,
+    "p": 1.0
+   }
+  },
+  "P_interocept-shuffled_vs_mean_base": {
+   "gen_per_turn": {
+    "mean_diff": -93.5677468255661,
+    "n_clusters": 20,
+    "p": 0.07479626018699065
+   },
+   "gen_per_turn_ratio": 0.8588269166458784
+  },
+  "V_interocept-on_vs_interocept-shuffled": {
+   "gen_per_turn": {
+    "mean_diff": -84.2603258178214,
+    "n_clusters": 20,
+    "p": 0.06939653017349133
+   },
+   "gen_per_turn_ratio": 0.9101360128156597,
+   "success": {
+    "mean_diff": 0.075,
+    "n_clusters": 20,
+    "p": 0.5372231388430578
+   }
+  },
+  "homeostat-on-repeat_vs_homeostat-on": {
+   "gen_per_turn": {
+    "mean_diff": 49.726316141268136,
+    "n_clusters": 20,
+    "p": 0.12334383280835959
+   },
+   "gen_per_turn_ratio": 1.0616397753252929,
+   "success": {
+    "mean_diff": -0.125,
+    "n_clusters": 20,
+    "p": 0.24748762561871906
+   }
+  },
+  "homeostat-on_vs_homeostat-shuffled": {
+   "gen_per_turn": {
+    "mean_diff": -18.67107263206323,
+    "n_clusters": 20,
+    "p": 0.6550672466376681
+   },
+   "gen_per_turn_ratio": 1.017864983780566,
+   "success": {
+    "mean_diff": 0.15,
+    "n_clusters": 20,
+    "p": 0.24463776811159443
+   }
+  }
+ },
+ "inputs": {
+  "base": {
+   "report": "20261120_212319_t76-q8p2-full-20261120_212319-base.json",
+   "report_sha256": "b1814e9269900ea585ad6a334c4f90f04bf8d736a74d318099d7fd81ef577f3c",
+   "results": "20261120_212319_t76-q8p2-full-20261120_212319-base_results.jsonl",
+   "results_sha256": "b39f7cd1fabb027d762a04ae6db4c951d984b0c47ca518ad7422b7781bd75b86"
+  },
+  "base-repeat": {
+   "report": "20261121_193655_t76-q8p2-full-20261121_193654-base-repeat.json",
+   "report_sha256": "7c9d32da2799ba274c246f622120dc99ae7cee307876ea70e56144fb45b47371",
+   "results": "20261121_193655_t76-q8p2-full-20261121_193654-base-repeat_results.jsonl",
+   "results_sha256": "72197623906c7fc3b9fcff564697883e4b05f38c15f0b6063754ffe471b4dcb8"
+  },
+  "homeostat-on": {
+   "report": "20261121_014036_t76-q8p2-full-20261120_212319-homeostat-on.json",
+   "report_sha256": "dbd8cefc0b1d973988127b83e039846b66a92b03eae334c1ca444a69fcef259d",
+   "results": "20261121_014036_t76-q8p2-full-20261120_212319-homeostat-on_results.jsonl",
+   "results_sha256": "2f66ac2a7b68d6de00e0ca7f41647fbde228aef373a71d62b0de8d34bb5795e2"
+  },
+  "homeostat-on-repeat": {
+   "report": "20261122_043701_t98-q8p2-full-20261122_043700-homeostat-on-repeat.json",
+   "report_sha256": "6ad19e01a49da456a0e1c1da5e1be956394b71409984f9fe5379e29dbbccbd23",
+   "results": "20261122_043701_t98-q8p2-full-20261122_043700-homeostat-on-repeat_results.jsonl",
+   "results_sha256": "8cc59fbf2d06894aac55e8fa63040eee71f6b2367a662ebc55f5b8c691659a07"
+  },
+  "homeostat-shuffled": {
+   "report": "20261122_043701_t98-q8p2-full-20261122_043700-homeostat-shuffled.json",
+   "report_sha256": "f01dd36c17d5cd3014347d5d732286b9b3668dc52cba2140c9fb3c9892e3da41",
+   "results": "20261122_043701_t98-q8p2-full-20261122_043700-homeostat-shuffled_results.jsonl",
+   "results_sha256": "66d9086a2859cb04f692a06c8aeaf4914b2674ab74b701293f23abebadc3005f"
+  },
+  "interocept-on": {
+   "report": "20261120_212319_t76-q8p2-full-20261120_212319-interocept-on.json",
+   "report_sha256": "1b447e2b6f94a81f953b5477c49b42ce019cc2e10826cffadb1e69d7d8302023",
+   "results": "20261120_212319_t76-q8p2-full-20261120_212319-interocept-on_results.jsonl",
+   "results_sha256": "19520c588fc569da6bed206e2036a87d2566eaabc7209f8249003a51763ad3e5"
+  },
+  "interocept-shuffled": {
+   "report": "20261121_034906_t76-q8p2-full-20261120_212319-interocept-shuffled.json",
+   "report_sha256": "653ea6215ff158962f724e0e3c3f2b880d662f6885bb0a6eecc2ac222fc93b54",
+   "results": "20261121_034906_t76-q8p2-full-20261120_212319-interocept-shuffled_results.jsonl",
+   "results_sha256": "9a186d041c29c0cebd517f1e50e62544880718232833b231a90c416e0ac65df5"
+  }
+ },
+ "note": "E предзадана (односторонний p, alpha 0.05). Остальное описательно; V и P — разведка: гипотезы появились после просмотра банка T-76, p двусторонние, вердиктов нет.",
+ "runtime_shift_ratio_repeat_over_t76_on": 1.0616397753252929
+}

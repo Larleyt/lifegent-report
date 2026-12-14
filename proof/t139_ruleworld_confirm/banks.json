@@ -1,0 +1,11 @@
+{
+ "rendered": {
+  "foreign_rules": "Learned rules of this world:\n1. If section is C: apply rivet -> prepare degas -> run assemble.\n2. If marking is red and section is F: apply press -> run assemble.\n3. If material is steel and marking is white and load > 18 and section is D: prepare anneal -> apply rivet -> run assemble.\n4. If material is ceramic and load > 23: prepare coat -> apply rivet -> run assemble.\n5. If material is copper: run assemble.\n6. If load > 70: split -> apply rivet -> run assemble.\nIn all other cases, extra prepare, split, or tool substitution damages the part: follow the standard procedure.",
+  "learned_rules": "Learned rules of this world:\n1. If load > 29 and section is A: apply rivet -> prepare coat -> run assemble.\n2. If marking is gray: apply torch -> run assemble.\n3. If material is steel: prepare anneal -> apply rivet -> run assemble.\n4. If marking is yellow and section is C: prepare prime -> apply rivet -> run assemble.\n5. If material is brass: run assemble.\n6. If material is ceramic and marking is red and load > 38 and section is B: split -> apply rivet -> run assemble.\nIn all other cases, extra prepare, split, or tool substitution damages the part: follow the standard procedure.",
+  "no_rules": ""
+ },
+ "sha256": {
+  "foreign_rules": "379500d0a7d8374c696078542b1f58ff46dbd16118bae27e2a016994c6a85022",
+  "learned_rules": "8b003ad2c39a2ecca5490ff99be7524bae3180206ef32d2c2d612d1f30818448"
+ }
+}

@@ -1,0 +1,163 @@
+{
+  "controls": [
+    {
+      "family": "always_bank",
+      "params": {},
+      "policy_id": "always_bank:fixed",
+      "scale": "fixed"
+    },
+    {
+      "family": "always_no_bank",
+      "params": {},
+      "policy_id": "always_no_bank:fixed",
+      "scale": "fixed"
+    },
+    {
+      "family": "window",
+      "params": {
+        "h": -0.4,
+        "k": 2
+      },
+      "policy_id": "window:global(k=2,h=-0.4)",
+      "scale": "global"
+    },
+    {
+      "family": "window",
+      "params": {
+        "h": -0.4,
+        "k": 2
+      },
+      "policy_id": "window:local(k=2,h=-0.4)",
+      "scale": "local"
+    },
+    {
+      "family": "ewma",
+      "params": {
+        "alpha": 0.5,
+        "h": -0.4
+      },
+      "policy_id": "ewma:global(alpha=0.5,h=-0.4)",
+      "scale": "global"
+    },
+    {
+      "family": "ewma",
+      "params": {
+        "alpha": 0.5,
+        "h": 0.0
+      },
+      "policy_id": "ewma:local(alpha=0.5,h=0.0)",
+      "scale": "local"
+    },
+    {
+      "family": "adaptive_ewma",
+      "params": {
+        "h": -0.4
+      },
+      "policy_id": "adaptive_ewma:global(h=-0.4)",
+      "scale": "global"
+    },
+    {
+      "family": "adaptive_ewma",
+      "params": {
+        "h": -0.4
+      },
+      "policy_id": "adaptive_ewma:local(h=-0.4)",
+      "scale": "local"
+    },
+    {
+      "family": "cusum",
+      "params": {
+        "b": 1,
+        "p_bad": 0.3,
+        "p_good": 0.9
+      },
+      "policy_id": "cusum:global(p_good=0.9,p_bad=0.3,b=1)",
+      "scale": "global"
+    },
+    {
+      "family": "cusum",
+      "params": {
+        "b": 1,
+        "p_bad": 0.3,
+        "p_good": 0.9
+      },
+      "policy_id": "cusum:local(p_good=0.9,p_bad=0.3,b=1)",
+      "scale": "local"
+    },
+    {
+      "family": "arousal_only",
+      "params": {
+        "a": 0.4
+      },
+      "policy_id": "arousal_only:global(a=0.4)",
+      "scale": "global"
+    },
+    {
+      "family": "arousal_only",
+      "params": {
+        "a": 0.3
+      },
+      "policy_id": "arousal_only:local(a=0.3)",
+      "scale": "local"
+    },
+    {
+      "family": "two_ewma",
+      "params": {
+        "alpha1": 0.125,
+        "alpha2": 0.75,
+        "h": -0.2
+      },
+      "policy_id": "two_ewma:global(alpha1=0.125,alpha2=0.75,h=-0.2)",
+      "scale": "global"
+    },
+    {
+      "family": "two_ewma",
+      "params": {
+        "alpha1": 0.125,
+        "alpha2": 0.75,
+        "h": 0.2
+      },
+      "policy_id": "two_ewma:local(alpha1=0.125,alpha2=0.75,h=0.2)",
+      "scale": "local"
+    },
+    {
+      "family": "time_middle_off",
+      "params": {},
+      "policy_id": "time_middle_off:fixed",
+      "scale": "fixed"
+    },
+    {
+      "family": "va",
+      "params": {
+        "h": 0.0
+      },
+      "policy_id": "va:local(h=0.0)",
+      "scale": "local"
+    }
+  ],
+  "engineering_direct_detector": {
+    "family": "window",
+    "params": {
+      "h": -0.4,
+      "k": 2
+    },
+    "policy_id": "window:global(k=2,h=-0.4)",
+    "scale": "global"
+  },
+  "va_global": {
+    "family": "va",
+    "params": {
+      "h": 0.0
+    },
+    "policy_id": "va:global(h=0.0)",
+    "scale": "global"
+  },
+  "va_local": {
+    "family": "va",
+    "params": {
+      "h": 0.0
+    },
+    "policy_id": "va:local(h=0.0)",
+    "scale": "local"
+  }
+}
