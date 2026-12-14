@@ -2,13 +2,13 @@
 
 **Functional Affect, Self-Distilled Memory, and Sham-Controlled Evaluations on Local LLMs**
 
-`Independent Research Project` · `Aug–Dec 2026` · `Local Qwen3-8B (Apple Silicon MLX & RTX GPU)` · `1,010 commits` · `129 closed tasks` · `175 audit runs` · `2,912 automated tests`
+`Independent Research Project` · `Aug–Dec 2026` · `Local Qwen3-8B (Apple Silicon MLX & RTX GPU)` · `1,010 commits` · `129 closed tasks` · `175 audit records` · `2,912 automated tests`
 
 ---
 
 ## TL;DR
 
-**Lifegent** is an independent research and engineering project testing a concrete hypothesis: *can a compact internal state—**functional affect** (valence $V \in [-1, 1]$, arousal $A \in [0, 1]$, and token-budget homeostasis)—plus episodic/rule memory measurably improve a local LLM agent's decisions, reasoning efficiency, and memory selection, when judged against **matched sham controls**?*
+**Lifegent** is an independent research and engineering project testing a concrete hypothesis: *can a compact internal state—**functional affect** (valence V ∈ [−1, 1], arousal A ∈ [0, 1], and token-budget homeostasis)—plus episodic/rule memory measurably improve a local LLM agent's decisions, reasoning efficiency, and memory selection, when judged against **matched sham controls**?*
 
 Every mechanism is evaluated in deterministic environments (TextWorld and a custom procedural benchmark, **RuleWorld**) where an engine—not an LLM judge or a human—scores outcomes. A mechanism only counts as working if it beats both the baseline agent and a matched control (random/shuffled readings, foreign memory, or a simpler direct detector) on fresh holdout tasks under pre-registered statistical gates.
 
@@ -16,18 +16,18 @@ Every mechanism is evaluated in deterministic environments (TextWorld and a cust
 
 ### Summary of Experimental Results
 
-Both confirmed wins and falsified hypotheses are reported below. Every number linked to `proof/` can be independently recomputed on CPU in seconds with zero external dependencies.
+Both confirmed wins and falsified hypotheses are reported below. Every artifact linked to `proof/` is `SHA-256`-verified offline on CPU with zero external dependencies, with raw-record recomputation for `T-139`, `T-57`, and `T-130/T-132`.
 
 | Experiment | Setup | Observed Result | Verdict | Proof Artifact |
 |---|---|---|---|---|
 | **T-139** — Autonomous nightly rule distillation (`RuleWorld`) | Fresh procedural ruleset, 96 unseen parts × 3 arms (288 games, `Qwen3-8B`) | Learned rules **87/96 (90.6%)** vs. no rules **59/96 (61.5%, `p_holm = 9.71e-7`)** vs. adapted foreign rules **28/96 (29.2%, `p_holm = 3.47e-18`)**; `near_miss` **24/24** | **Confirmed** | [`proof/t139_ruleworld_confirm/`](proof/t139_ruleworld_confirm/report.json) |
 | **T-116** — Episodic card recall (`TextWorld`) | 50 fresh worlds × 2 repeats × 3 arms (300 episodes, `Qwen3-8B`) | Standard recall **72/100** vs. no memory **47/100** (`+25 pp`, 95% LCB `+16 pp`, `p = 0.00035`) vs. foreign card **52/100** (`+20 pp`, 95% LCB `+12 pp`, `p = 0.00090`); reasoning tokens **−39.3%** | **Confirmed** | [`proof/t116_textworld_recall/`](proof/t116_textworld_recall/main-report.json) |
-| **T-130 / T-132** — Error cards vs. domain checklist (`Cooking`) | 28 fresh worlds (`T-130`) + checklist separation (`T-132`) | `own_sr` **11/20 (55%)** vs. `empty_sr` **2/20 (10%, `p = 0.0059`)**, but `foreign_sr` hit **6/14 (42.9%)** → futility stop; checklist alone reached **5/12 (41.7%)** vs. **4/12 (33.3%)** with episodic cards | **Confound caught** (checklist, not memory) | [`proof/t130_t132_cooking/`](proof/t130_t132_cooking/t130_report.json) |
-| **T-76 / T-98** — Token-budget homeostasis vs. shuffled energy | Fresh holdout worlds, reasoning mode (`Qwen3-8B`) | `T-76` saved 28% tokens/step (**690** vs. **957**, `p_holm = 0.042`), but `T-98` shuffled energy used **678.1** vs. real **732.7** gen/turn (`p = 0.7454`) | **Confound caught** (budget framing, not energy signal) | [`proof/t98_energy_control/`](proof/t98_energy_control/analysis.json) |
+| **T-130 / T-132** — Error cards vs. domain checklist (`Cooking`) | 28 fresh worlds (`T-130`) + checklist separation (`T-132`) | `own_sr` **11/20 (55%)** vs. `empty_sr` **2/20 (10%, `p = 0.0059`)**, but `foreign_sr` hit **6/14 (42.9%)** → futility stop; checklist alone reached **5/12 (41.7%)** vs. **4/12 (33.3%)** on the 12 paired worlds (**7/20** overall before futility stop) | **Confound caught** (checklist, not memory) | [`proof/t130_t132_cooking/`](proof/t130_t132_cooking/t130_report.json) |
+| **T-76 / T-98** — Token-budget homeostasis vs. shuffled energy | Fresh holdout worlds, reasoning mode (`Qwen3-8B`) | `T-76` saved 28% tokens/step (**690** vs. **957**, `p_holm = 0.042`), but `T-98` showed no advantage over shuffled energy (**732.7** vs. **678.1** gen/turn, `p = 0.7454`; non-critical spend **742.8** vs. **746.5**, hard truncations **0.9%** vs. **8.2%**) | **No advantage** (instruction vs. hard-cap split open) | [`proof/t98_energy_control/`](proof/t98_energy_control/analysis.json) |
 | **T-42 / T-118 / T-120** — Valence-based memory selection | 80 fresh worlds (`T-42`) + CPU postmortem (`T-118`/`T-120`) | `affect-va` **47/66 (71.2%)** vs. `random` **50/66 (75.8%, `p = 0.7603`)**; diagnostics revealed 23.75% foreign hits at threshold 0.25 and `va_charge` collinearity with tokens/steps (`ρ = 0.99–1.00`) | **Negative** (diagnostics fixed recall) | Summarized below |
 | **T-142** — Memory trust under rule drift (CPU-only) | Held-out half of `T-139` (48 parts × 16 permutations, 17 policies, **0 GPU h**) | `va:global(h=0.0)` `W_C = 0.68750` lost to simple 2-step sliding window `window:global(k=2,h=-0.4)` **`0.69531`** (`G = -0.00781 < +0.05`) and exceeded `near_miss` harm cap (`6.51% > 5%`) | **Falsified on CPU** (0 GPU h spent) | [`proof/t142_memory_trust/`](proof/t142_memory_trust/report.json) |
 | **T-54 / T-82 / T-91** — Writing lessons into model weights | OPCD (`T-54`), LoRA (`T-82`), subgoal-fork (`T-91`) on `Qwen3-8B` | OPCD diff `−0.03..+0.04` (`p ≥ 0.49`); LoRA **31/56** vs. **29/56** controls (`p = 0.42 / 0.39`); no decision-point-specific trace | **Negative** (weight-write paused) | Summarized below |
-| **T-5 / T-57** — Activation steering & pre-action linear probe | 9 layers of `Qwen3-8B-4bit`, 220 worlds / 236 attempts (`T-57`) | Steering hurt (`0.45 → 0.35`); best linear probe (layer 10) `eval` ROC AUC **0.5768** vs. stock **0.5279** (`95% CI [-0.0854, +0.1802]`) vs. TF-IDF **0.6041** (`95% CI [-0.1382, +0.0832]`); orthogonal to `T-5` direction (`cos = -0.0051`) | **Negative** (`no_advance`) | [`proof/t57_activation_probe/`](proof/t57_activation_probe/report.json) |
+| **T-5 / T-57** — Activation steering & pre-action linear probe | 9 layers of `Qwen3-8B-4bit` (games on `Q4_K_M.gguf`), 220 worlds / 236 attempts (`T-57`) | Steering hurt (`0.45 → 0.35`); best linear probe (layer 10) `eval` ROC AUC **0.5768** vs. stock **0.5279** (`95% CI [-0.0854, +0.1802]`) vs. TF-IDF **0.6041** (`95% CI [-0.1382, +0.0832]`); orthogonal to `T-5` direction (`cos = -0.0051`) | **Negative** (`no_advance`) | [`proof/t57_activation_probe/`](proof/t57_activation_probe/report.json) |
 | **T-144** — Within-world trajectory activation probes | 4 decision cuts (`S0, A1, S2, S4`) across repeated attempts of the same world | Protocol specified & frozen; execution in progress | **In progress** | — |
 
 ### Quick Local Verification (No GPU or External Packages Required)
@@ -39,6 +39,7 @@ git clone https://github.com/Larleyt/lifegent-report.git
 cd lifegent-report
 python3 proof/verify.py
 python3 proof/verify.py --self-test
+# macOS (on Linux, use: sha256sum -c SHA256SUMS)
 (cd proof && shasum -a 256 -c SHA256SUMS)
 ```
 
@@ -95,10 +96,10 @@ Most LLM agent demos fail silently due to prompt leakage, post-hoc metric select
 **The engineering arc from failure to confirmation:**
 
 ```mermaid
-flowchart LR
-    A["T-134 Naive LLM Distill<br/>9/24 (37.5%)<br/>Patch erosion overwrote<br/>5 rules into 1"] --> B["T-136 Anti-Erosion + CPU Checks<br/>2/24 (8.3%)<br/>Structured condition valid,<br/>free-text trigger bug broke render"]
-    B --> C["T-137 Deterministic Render<br/>19/24 (79.2%)<br/>Render rules directly from<br/>validated condition AST"]
-    C --> D["T-139 Fresh Ruleset Confirm<br/>87/96 (90.6%)<br/>p_holm = 9.71e-7 vs empty<br/>near_miss 24/24 (0 regression)"]
+flowchart TB
+    A["T-134 Naive LLM Distill: 9/24 (37.5%) — patch erosion overwrote 5 rules into 1"] --> B["T-136 Anti-Erosion + CPU Checks: 2/24 (8.3%) — valid condition AST, broken free-text trigger"]
+    B --> C["T-137 Deterministic Render: 19/24 (79.2%) — render rules directly from condition AST"]
+    C --> D["T-139 Fresh Ruleset Confirm: 87/96 (90.6%) — p_holm = 9.71e-7 vs empty, near_miss 24/24"]
 ```
 
 - **Diagnosing `T-134`:** `Qwen3-8B` held 100% valid JSON and initially inferred 3/6 rules, but **patch erosion** caused it to overwrite the same rule ID `R1` five times (`add=1, update=5 → 1 active rule`), collapsing `near_miss` to 1/6.
@@ -127,7 +128,7 @@ Learned rules of this world:
 In all other cases, extra prepare, split, or tool substitution damages the part: follow the standard procedure.
 ```
 
-**Honest failure analysis:** All four paired losses where `no_rules` beat `learned_rules` came from over-narrow conditions due to sparse Day-0 coverage. Rule 6 (`R3` in engine template order) had only *one* contrastive training pair (`red ceramic, section B, load=44`), so the distiller conjoined all four visible attributes and missed all 8 `R3` triggers (`0/8`), while `R1, R2, R5, R6` scored **8/8** and `R4` scored **7/8** (missing a single part at `load=28` vs. learned threshold `load > 29`).
+**Honest failure analysis:** All four paired losses where `no_rules` beat `learned_rules` came from over-narrow conditions due to sparse Day-0 coverage. Rendered rule 6 (bank ID `R6`, engine template 3) had only *one* contrastive training pair (`red ceramic, section B, load=44`), so the distiller conjoined all four visible attributes and missed all 8 template-3 triggers (`0/8`), while engine templates 1, 2, 5, and 6 scored **8/8** and template 4 scored **7/8** (missing a single part at `load=28` vs. learned threshold `load > 29`).
 
 </details>
 
@@ -141,7 +142,7 @@ On **50 fresh TextWorld worlds** (`300` evaluation episodes across 25 world pair
 | **`none` (no memory)** | 47/100 (47%) | 0.332 | 12.14 | 1,009,804 | **`+25 pp`** (LCB `+16 pp`, `p = 0.00035`) |
 | **`foreign_card` (matched-size sham)** | 52/100 (52%) | 0.346 | 12.17 | 939,907 | **`+20 pp`** (LCB `+12 pp`, `p = 0.00090`) |
 
-Beyond the `+25 pp` win-rate gain, relevant memory cut total reasoning tokens by **39.3%** (`612,721` vs. `1,009,804`) and shortened successful trajectories (`9.42` vs. `12.14` steps).
+Beyond the `+25 pp` win-rate gain, relevant memory cut total reasoning tokens by **39.3%** (`612,721` vs. `1,009,804`), reduced mean episode length (`9.42` vs. `12.14` steps across all episodes), and nearly doubled path efficiency (`Mean SPL 0.609` vs. `0.332`).
 
 ---
 
@@ -150,9 +151,9 @@ Beyond the `+25 pp` win-rate gain, relevant memory cut total reasoning tokens by
 In agent research, **killing plausible-looking illusions early** is often more valuable than chasing noisy gains. Five hypotheses were falsified cleanly by matched controls:
 
 1. **Cooking Domain — Procedural Checklist Masquerading as Episodic Memory (`T-122` → `T-130` → `T-132`):**
-   Structured failure cards + `state_reminder` lifted fresh-world Cooking win rates from **2/20 (10.0%)** to **11/20 (55.0%, `p = 0.0059`)** in [`T-130`](proof/t130_t132_cooking/t130_report.json). Without a sham control, this would have looked like a massive episodic-memory win. However, the **`foreign_sr` sham arm won 6/14 (42.9%)**, triggering a deterministic futility stop (`best_p = 0.0898 > 0.05`). Follow-up [`T-132`](proof/t130_t132_cooking/t132_report.json) extracted the shared domain checklist into all arms and proved the checklist alone produced **5/12 (41.7%)** vs. **4/12 (33.3%)** with episodic cards. The Cooking card line was closed without tuning.
+   Structured failure cards + `state_reminder` lifted fresh-world Cooking win rates from **2/20 (10.0%)** to **11/20 (55.0%, `p = 0.0059`)** in [`T-130`](proof/t130_t132_cooking/t130_report.json). Without a sham control, this would have looked like a massive episodic-memory win. However, the **`foreign_sr` sham arm won 6/14 (42.9%)**, triggering a deterministic futility stop (`best_p = 0.0898 > 0.05`). Follow-up [`T-132`](proof/t130_t132_cooking/t132_report.json) extracted the shared domain checklist into all arms and proved the checklist alone produced **5/12 (41.7%)** vs. **4/12 (33.3%)** on the 12 paired worlds (**7/20** overall for `own_cl_sr` before futility stop). The Cooking card line was closed without tuning.
 2. **Token-Budget Homeostasis vs. Shuffled Energy (`T-76` → `T-98`):**
-   In `T-76`, showing remaining token energy reduced generation from `957` to `690` tokens/step (`p_holm = 0.042`). When [`T-98`](proof/t98_energy_control/analysis.json) replaced true energy readings with shuffled values under the same budget rule, the shuffled arm spent **678.1** tokens/step vs. **732.7** for true energy (`p = 0.7454`). The savings came from budget framing, not truthful homeostatic feedback.
+   In `T-76`, showing remaining token energy reduced generation from `957` to `690` tokens/step (`p_holm = 0.042`). When [`T-98`](proof/t98_energy_control/analysis.json) replaced true energy readings with shuffled values under the same budget rule, truthful energy showed no token-saving advantage (**732.7** vs. **678.1** gen/turn, `p = 0.7454`). Non-critical step spend was nearly identical (**742.8** vs. **746.5** tokens/turn), while shuffled savings were driven by hard budget truncations in deep deficit (**8.2%** vs. **0.9%** of turns), leaving the separate contribution of instruction framing vs. hard caps open.
 3. **Writing Lessons Into Model Weights (`T-54`, `T-82`, `T-91`):**
    On `Qwen3-8B`, both OPCD (`T-54`, diff `−0.03..+0.04`, `p ≥ 0.49`) and LoRA rule-writing (`T-82`, **31/56** optimal episodes vs. **29/56** for both controls, `p = 0.42 / 0.39`) failed to beat null controls. Fork diagnostics (`T-91`) showed no decision-point-specific trace worth writing into weights; the weight-write branch was paused.
 4. **Why `V/A` Failed Memory Selection and Drift Detection (`T-42`, `T-118`, `T-120`, `T-142`):**
@@ -160,7 +161,7 @@ In agent research, **killing plausible-looking illusions early** is often more v
    - In [`T-142`](proof/t142_memory_trust/report.json) (switching memory trust when world rules change), a **CPU-only evaluation (0 GPU hours)** across 17 policies on the held-out half of `T-139` showed recursive `va:global(h=0.0)` (`W_C = 0.68750`) beat shuffled-link (`L = +0.02214`) and local transfer (`J = +0.01318`), but **lost to a simple 2-step global sliding window `window:global(k=2,h=-0.4)` (`W_C = 0.69531`, `G = -0.00781 < +0.05`)** and exceeded the `near_miss` harm cap (`N_loss = 6.51% > 5%`). The hypothesis was rejected before spending a single GPU second.
 5. **Activation Steering & Pre-Action Linear Probes (`T-5`, `T-57`, active `T-144`):**
    - Direct residual-stream steering (`T-5`) degraded win rate (`0.45 → 0.35`).
-   - In [`T-57`](proof/t57_activation_probe/report.json), linear probes trained across 9 layers of `Qwen3-8B-4bit` on **220 unique TextWorld worlds (236 attempts)** before the first action achieved best `eval` ROC AUC **`0.5768`** (layer 10), failing to beat either stock self-prediction (**`0.5279`**, `95% CI [-0.0854, +0.1802]`) or a simple visible-text TF-IDF classifier (**`0.6041`**, `95% CI [-0.1382, +0.0832]`). On layer 18, the outcome probe was orthogonal to the `T-5` valence direction (`cos = -0.0051`).
+   - In [`T-57`](proof/t57_activation_probe/report.json), linear probes trained across 9 layers of `mlx-community/Qwen3-8B-4bit` on **220 unique TextWorld worlds (236 attempts)** (games played on `Qwen3-8B-Q4_K_M.gguf`, activations extracted on `Qwen3-8B-4bit`) before the first action achieved best `eval` ROC AUC **`0.5768`** (layer 10), failing to beat either stock self-prediction (**`0.5279`**, `95% CI [-0.0854, +0.1802]`) or a simple visible-text TF-IDF classifier (**`0.6041`**, `95% CI [-0.1382, +0.0832]`). On layer 18, the outcome probe was orthogonal to the `T-5` valence direction (`cos = -0.0051`).
    - **Active next step (`T-144`):** Rather than predicting difficulty *across* worlds before acting, `T-144` tests whether residual-stream probes beat visible-history baselines *within the same world across repeated attempts* at four trajectory cuts (`S0, A1, S2, S4`).
 
 <details>
@@ -209,7 +210,7 @@ This directly motivated **`T-143`**—an applied discovery track evaluating a **
 
 ## What We Do Not Claim
 
-- **Single model family:** All confirmed runs used local `Qwen3-8B` (MLX 4-bit and GGUF Q4_K_M). Transfer to frontier API models and multi-file coding repositories is not yet proven.
+- **Single model family:** All confirmed runs used local `Qwen3-8B` (MLX 4-bit and GGUF Q4_K_M; note `T-57` evaluated archived `Q4_K_M.gguf` games using `MLX 4-bit` activations, which `T-144` eliminates by playing and probing on one backend). Transfer to frontier API models and multi-file coding repositories is not yet proven.
 - **No full-loop claim yet:** Working individual components (`T-116` recall, `T-139` rule distillation) do not prove that a closed `M1–M4` affective loop beats simpler controls; full-loop validation (`T-43`) remains gated on a positive selection/feedback mechanism.
 - **No sentience or emotion claims:** All state variables are deterministic floats.
 - **Private main repository:** The full development repository (`1,010` commits, raw SQLite archives, local hardware configs) remains private; full public code sanitization is tracked separately under `T-97`.
@@ -231,16 +232,16 @@ proof/
 └── t57_activation_probe/              # 236-attempt predictions.csv, report.json, secondary.json
 ```
 
-Sample output of `python3 proof/verify.py`:
+Sample output of `python3 proof/verify.py` (shown with `numpy` installed for `numpy-exact` bootstrap reproduction; environments without `numpy` print `stdlib-fallback` with identical point estimates and Monte Carlo CI endpoints within `±0.015`):
 
 ```text
 [PASS] SHA256SUMS: 15/15 files verified
 [PASS] T-139 RuleWorld confirm (288 games recomputed): learned 87/96 vs no_rules 59/96 (p_holm=9.708e-07) vs foreign 28/96 (p_holm=3.469e-18); near_miss 24/24
-[PASS] T-116 TextWorld recall (300 episodes): relevant 72/100 vs none 47/100 vs foreign 52/100; SPL 0.609 vs 0.332; reasoning tokens -39.3%
+[PASS] T-116 TextWorld recall (300 episodes + diagnostics): relevant 72/100 vs none 47/100 vs foreign 52/100; SPL 0.609 vs 0.332; reasoning tokens -39.3%
 [PASS] T-57 Activation probe (236 attempts recomputed, numpy-exact): probe AUC 0.5768 vs stock 0.5279 (95% CI [-0.0854, +0.1802]) vs TF-IDF 0.6041 (95% CI [-0.1382, +0.0832]); cos(T-5 L18)=-0.0051 -> no_advance
 [PASS] T-142 Memory trust CPU-only (0 GPU h, 16 controls): va:global W_C=0.68750 vs window:global(k=2,h=-0.4) W_C=0.69531 (G=-0.00781 < +0.05, N_loss=0.06510 > 0.05) -> cpu_failed
-[PASS] T-130/T-132 Cooking separation: own_sr 11/20 vs empty_sr 2/20 vs foreign_sr 6/14 (futility_stopped); checklist-only 5/12 -> pilot_positive=False
-[PASS] T-98 Energy shuffled control: real 732.7 vs shuffled 678.1 gen/turn (p=0.7454) -> no advantage
+[PASS] T-130/T-132 Cooking separation (recomputed from per_world_losses): own_sr 11/20 vs empty_sr 2/20 (p=0.005859) vs foreign_sr 6/14 (futility_stopped); T-132 paired 12w checklist 5/12 vs episodic 4/12 (7/20 overall) -> pilot_positive=False
+[PASS] T-98 Energy shuffled control: real 732.7 vs shuffled 678.1 gen/turn (non-crit 742.8 vs 746.5, p=0.7454) -> no advantage
 ALL PROOF CHECKS PASSED.
 ```
 
